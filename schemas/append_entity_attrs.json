@@ -1,0 +1,23 @@
+{
+  "description": "Append new Entity attributes to an existing Entity within an NGSI-LD system",
+  "operationId": "append_entity_attrs",
+  "parameters": [
+    {
+      "description": "Entity Id",
+      "name": "entity_id",
+      "required": true,
+      "type": "String"
+    },
+    {
+      "description": "Indicates that no attribute overwrite shall be performed",
+      "name": "options",
+      "required": false,
+      "type": "String"
+    }
+  ],
+  "path": "/entities/{entityId}/attrs/",
+  "tags": [
+    "Context Information",
+    "Entities"
+  ]
+}

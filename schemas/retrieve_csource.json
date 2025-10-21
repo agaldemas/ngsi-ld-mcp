@@ -1,0 +1,17 @@
+{
+  "description": "Retrieves a specific context source registration from an NGSI-LD system",
+  "operationId": "retrieve_csource",
+  "parameters": [
+    {
+      "description": "Registration Id",
+      "name": "registration_id",
+      "required": true,
+      "type": "String"
+    }
+  ],
+  "path": "/csourceRegistrations/{registrationId}",
+  "tags": [
+    "Context Sources",
+    "CSourceRegistrations"
+  ]
+}

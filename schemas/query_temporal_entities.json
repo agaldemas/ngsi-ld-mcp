@@ -1,0 +1,113 @@
+{
+  "description": "Query temporal evolution of Entities from an NGSI-LD system",
+  "operationId": "query_temporal_entities",
+  "parameters": [
+    {
+      "description": "Comma separated list of URIs to be retrieved",
+      "name": "id",
+      "required": false,
+      "type": "String"
+    },
+    {
+      "description": "Regular expression that must be matched by Entity ids",
+      "name": "id_pattern",
+      "required": false,
+      "type": "String"
+    },
+    {
+      "description": "Comma separated list of Entity type names to be retrieved",
+      "name": "type",
+      "required": false,
+      "type": "String"
+    },
+    {
+      "description": "Comma separated list of attribute names (properties or relationships) to be retrieved",
+      "name": "attrs",
+      "required": false,
+      "type": "String"
+    },
+    {
+      "description": "Query",
+      "name": "q",
+      "required": false,
+      "type": "String"
+    },
+    {
+      "description": "Geo-relationship",
+      "name": "georel",
+      "required": false,
+      "type": "String"
+    },
+    {
+      "description": "Geometry",
+      "name": "geometry",
+      "required": false,
+      "type": "String"
+    },
+    {
+      "description": "Coordinates serialized as a string",
+      "name": "coordinates",
+      "required": false,
+      "type": "String"
+    },
+    {
+      "description": "The name of the property that contains the geo-spatial data that will be used to resolve the geoquery",
+      "name": "geoproperty",
+      "required": false,
+      "type": "String"
+    },
+    {
+      "description": "Time relationship",
+      "name": "timerel",
+      "required": false,
+      "type": "String"
+    },
+    {
+      "description": "The name of the property that contains the temporal data that will be used to resolve the temporal query",
+      "name": "timeproperty",
+      "required": false,
+      "type": "String"
+    },
+    {
+      "description": "start time for temporal query",
+      "name": "time",
+      "required": false,
+      "type": "String"
+    },
+    {
+      "description": "end time for temporal query",
+      "name": "end_time",
+      "required": false,
+      "type": "String"
+    },
+    {
+      "description": "Context Source Filter",
+      "name": "csf",
+      "required": false,
+      "type": "String"
+    },
+    {
+      "description": "Pagination limit",
+      "name": "limit",
+      "required": false,
+      "type": "i32"
+    },
+    {
+      "description": "Options dictionary",
+      "name": "options",
+      "required": false,
+      "type": "String"
+    },
+    {
+      "description": "Only retrieve last N instances",
+      "name": "last_n",
+      "required": false,
+      "type": "i32"
+    }
+  ],
+  "path": "/temporal/entities/",
+  "tags": [
+    "Temporal Evolution",
+    "Temporal"
+  ]
+}

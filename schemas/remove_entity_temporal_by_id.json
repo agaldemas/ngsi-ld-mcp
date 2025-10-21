@@ -1,0 +1,23 @@
+{
+  "description": "Removes the temporal representation of an Entity from an NGSI-LD system",
+  "operationId": "remove_entity_temporal_by_id",
+  "parameters": [
+    {
+      "description": "Entity Id",
+      "name": "entity_id",
+      "required": true,
+      "type": "String"
+    },
+    {
+      "description": "Entity Type",
+      "name": "type",
+      "required": false,
+      "type": "String"
+    }
+  ],
+  "path": "/temporal/entities/{entityId}",
+  "tags": [
+    "Temporal Evolution",
+    "Temporal"
+  ]
+}

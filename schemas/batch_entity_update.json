@@ -1,0 +1,16 @@
+{
+  "description": "Batch Entity update",
+  "operationId": "batch_entity_update",
+  "parameters": [
+    {
+      "name": "options",
+      "required": false,
+      "type": "String"
+    }
+  ],
+  "path": "/entityOperations/update",
+  "tags": [
+    "Batch Operations",
+    "Entities"
+  ]
+}

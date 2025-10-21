@@ -1,0 +1,17 @@
+{
+  "description": "Add new attributes to an existing Temporal Entity within an NGSI-LD system",
+  "operationId": "add_temporal_entity_attrs",
+  "parameters": [
+    {
+      "description": "Entity Id",
+      "name": "entity_id",
+      "required": true,
+      "type": "String"
+    }
+  ],
+  "path": "/temporal/entities/{entityId}/attrs/",
+  "tags": [
+    "Temporal Evolution",
+    "Temporal"
+  ]
+}

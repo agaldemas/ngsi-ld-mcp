@@ -1,0 +1,65 @@
+{
+  "description": "Retrieve the temporal representation of an specific Entity from an NGSI-LD system. It's possible to specify the Entity attributes to be retrieved by using query parameters",
+  "operationId": "retrieve_entity_temporal_by_id",
+  "parameters": [
+    {
+      "description": "Entity Id",
+      "name": "entity_id",
+      "required": true,
+      "type": "String"
+    },
+    {
+      "description": "Comma separated list of attribute names (properties or relationships) to be retrieved",
+      "name": "attrs",
+      "required": false,
+      "type": "String"
+    },
+    {
+      "description": "Entity Type",
+      "name": "type",
+      "required": false,
+      "type": "String"
+    },
+    {
+      "description": "Options dictionary",
+      "name": "options",
+      "required": false,
+      "type": "String"
+    },
+    {
+      "description": "Time relationship",
+      "name": "timerel",
+      "required": false,
+      "type": "String"
+    },
+    {
+      "description": "The name of the property that contains the temporal data that will be used to resolve the temporal query",
+      "name": "timeproperty",
+      "required": false,
+      "type": "String"
+    },
+    {
+      "description": "start time for temporal query",
+      "name": "time",
+      "required": false,
+      "type": "String"
+    },
+    {
+      "description": "end time for temporal query",
+      "name": "end_time",
+      "required": false,
+      "type": "String"
+    },
+    {
+      "description": "Only retrieve last N instances",
+      "name": "last_n",
+      "required": false,
+      "type": "i32"
+    }
+  ],
+  "path": "/temporal/entities/{entityId}",
+  "tags": [
+    "Temporal Evolution",
+    "Temporal"
+  ]
+}

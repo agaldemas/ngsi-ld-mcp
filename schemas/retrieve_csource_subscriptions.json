@@ -1,0 +1,17 @@
+{
+  "description": "Retrieves the context source discovery subscriptions available in an NGSI-LD system",
+  "operationId": "retrieve_csource_subscriptions",
+  "parameters": [
+    {
+      "description": "Pagination limit",
+      "name": "limit",
+      "required": false,
+      "type": "i32"
+    }
+  ],
+  "path": "/csourceSubscriptions/",
+  "tags": [
+    "Context Sources",
+    "CSourceSubscriptions"
+  ]
+}

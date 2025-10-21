@@ -1,0 +1,9 @@
+{
+  "description": "Create or update temporal representation of an Entity within an NGSI-LD system",
+  "operationId": "create_update_entity_temporal",
+  "path": "/temporal/entities/",
+  "tags": [
+    "Temporal Evolution",
+    "Temporal"
+  ]
+}

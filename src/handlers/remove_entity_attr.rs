@@ -1,0 +1,138 @@
+//! Auto-generated handler for `/remove_entity_attr` endpoint.
+
+// Internal imports (std, crate)
+use crate::common::*;
+use crate::config::Config;
+
+// External imports (alphabetized)
+use agenterra_rmcp::handler::server::tool::IntoCallToolResult;
+use agenterra_rmcp::model::*;
+use schemars::JsonSchema;
+use serde::{Deserialize, Serialize};
+use std::collections::HashMap;
+use tracing::{debug, error, info, warn};
+use utoipa::ToSchema;
+
+/// Auto-generated unified parameters struct for `/remove_entity_attr` endpoint.
+/// Combines query parameters and request body properties into a single MCP interface.
+/// Spec:
+#[derive(Clone, Debug, Default, Deserialize, Serialize, JsonSchema, ToSchema)]
+pub struct RemoveEntityAttrParams {
+    #[schemars(description = r#"Entity Id (query param)"#)]
+    pub entity_id: Option<String>,
+    #[schemars(description = r#"Attribute Id (query param)"#)]
+    pub attr_id: Option<String>,
+}
+
+// Implement Endpoint for generic handler
+impl Endpoint for RemoveEntityAttrParams {
+    fn path() -> &'static str {
+        "/entities/{entityId}/attrs/{attrId}"
+    }
+
+    fn get_params(&self) -> HashMap<String, String> {
+        let mut params = HashMap::new();
+        if let Some(val) = &self.entity_id {
+            params.insert("entityId".to_string(), val.to_string());
+        }
+        if let Some(val) = &self.attr_id {
+            params.insert("attrId".to_string(), val.to_string());
+        }
+        params
+    }
+}
+
+impl RemoveEntityAttrParams {
+    /// Extract query parameters for REST API calls
+    pub fn to_query_params(&self) -> HashMap<String, String> {
+        self.get_params()
+    }
+}
+
+#[derive(Clone, Debug, Serialize, Deserialize, JsonSchema, ToSchema)]
+pub struct RemoveEntityAttrResponse(pub serde_json::Value);
+
+impl IntoContents for RemoveEntityAttrResponse {
+    fn into_contents(self) -> Vec<Content> {
+        // Convert the response into a Vec<Content> as expected by MCP
+        // Panics only if serialization fails, which should be impossible for valid structs
+        vec![Content::json(self).expect("Failed to serialize RemoveEntityAttrResponse to Content")]
+    }
+}
+
+/// `/entities/{entityId}/attrs/{attrId}` endpoint handler
+///
+/// Removes an existing Entity attribute within an NGSI-LD system
+#[doc = r#" - `entity_id` (String, optional): Entity Id - `attr_id` (String, optional): Attribute Id"#]
+#[doc = r#"Verb: GET
+Path: /entities/{entityId}/attrs/{attrId}
+Parameters: RemoveEntityAttrParams
+Responses:
+    200: Successful Operation
+    400: Bad input parameter
+    500: Internal Server Error
+    502: Bad Gateway
+    503: Service Unavailable
+    504: Gateway Timeout
+Tag: Context Information"#]
+pub async fn remove_entity_attr_handler(
+    config: &Config,
+    params: &RemoveEntityAttrParams,
+) -> Result<CallToolResult, agenterra_rmcp::Error> {
+    // Log incoming request parameters and request details as structured JSON
+    info!(
+        target = "handler",
+        event = "incoming_request",
+        endpoint = "remove_entity_attr",
+        method = "DELETE",
+        path = "/entities/{entityId}/attrs/{attrId}",
+        params = serde_json::to_string(params).unwrap_or_else(|e| {
+            warn!("Failed to serialize request params: {e}");
+            "{}".to_string()
+        })
+    );
+    debug!(
+        target = "handler",
+        event = "before_api_call",
+        endpoint = "remove_entity_attr"
+    );
+    let request_body = None;
+    let resp = get_endpoint_response::<_, RemoveEntityAttrResponse>(
+        config,
+        params,
+        "DELETE",
+        request_body,
+    )
+    .await;
+
+    match &resp {
+        Ok(r) => {
+            info!(
+                target = "handler",
+                event = "api_response",
+                endpoint = "remove_entity_attr",
+                response = ?r
+            );
+        }
+        Err(e) => {
+            error!(target = "handler", event = "api_error", endpoint = "remove_entity_attr", error = ?e);
+        }
+    }
+
+    // Log outgoing API request as structured JSON
+    resp.and_then(|r| r.into_call_tool_result())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use serde_json;
+    #[test]
+    fn test_parameters_struct_serialization() {
+        let params = RemoveEntityAttrParams {
+            entity_id: None,
+            attr_id: None,
+        };
+        let _ = serde_json::to_string(&params).expect("Serializing test params should not fail");
+    }
+}

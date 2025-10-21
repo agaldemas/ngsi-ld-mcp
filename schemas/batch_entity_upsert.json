@@ -1,0 +1,16 @@
+{
+  "description": "Batch Entity upsert",
+  "operationId": "batch_entity_upsert",
+  "parameters": [
+    {
+      "name": "options",
+      "required": false,
+      "type": "String"
+    }
+  ],
+  "path": "/entityOperations/upsert",
+  "tags": [
+    "Batch Operations",
+    "Entities"
+  ]
+}

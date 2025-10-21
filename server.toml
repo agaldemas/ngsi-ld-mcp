@@ -1,0 +1,5 @@
+log_dir = "logs"
+api_url = "http://localhost:1026"
+transport = "sse"
+sse_addr = "127.0.0.1:3400"
+sse_keep_alive = 30

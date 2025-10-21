@@ -1,0 +1,9 @@
+{
+  "description": "Create a new Entity within an NGSI-LD system",
+  "operationId": "create_entity",
+  "path": "/entities/",
+  "tags": [
+    "Context Information",
+    "Entities"
+  ]
+}

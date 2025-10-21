@@ -1,0 +1,23 @@
+{
+  "description": "Removes an existing Entity attribute within an NGSI-LD system",
+  "operationId": "remove_entity_attr",
+  "parameters": [
+    {
+      "description": "Entity Id",
+      "name": "entity_id",
+      "required": true,
+      "type": "String"
+    },
+    {
+      "description": "Attribute Id",
+      "name": "attr_id",
+      "required": true,
+      "type": "String"
+    }
+  ],
+  "path": "/entities/{entityId}/attrs/{attrId}",
+  "tags": [
+    "Context Information",
+    "Entities"
+  ]
+}

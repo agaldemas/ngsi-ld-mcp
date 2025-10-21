@@ -1,0 +1,29 @@
+{
+  "description": "Allows modifying a specific Attribute (Property or Relationship) instance, identified by its instanceId, of a Temporal Representation of an Entity.",
+  "operationId": "modify_entity_temporal_attr_instance",
+  "parameters": [
+    {
+      "description": "Entity Id",
+      "name": "entity_id",
+      "required": true,
+      "type": "String"
+    },
+    {
+      "description": "Attribute Id",
+      "name": "attr_id",
+      "required": true,
+      "type": "String"
+    },
+    {
+      "description": "Instance Id",
+      "name": "instance_id",
+      "required": true,
+      "type": "String"
+    }
+  ],
+  "path": "/temporal/entities/{entityId}/attrs/{attrId}/{instanceId}",
+  "tags": [
+    "Temporal Evolution",
+    "Temporal"
+  ]
+}

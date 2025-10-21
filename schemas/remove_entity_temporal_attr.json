@@ -1,0 +1,23 @@
+{
+  "description": "Attribute from Temporal Representation of Entity deletion",
+  "operationId": "remove_entity_temporal_attr",
+  "parameters": [
+    {
+      "description": "Entity Id",
+      "name": "entity_id",
+      "required": true,
+      "type": "String"
+    },
+    {
+      "description": "Attribute Id",
+      "name": "attr_id",
+      "required": true,
+      "type": "String"
+    }
+  ],
+  "path": "/temporal/entities/{entityId}/attrs/{attrId}",
+  "tags": [
+    "Temporal Evolution",
+    "Temporal"
+  ]
+}

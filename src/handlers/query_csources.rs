@@ -1,0 +1,190 @@
+//! Auto-generated handler for `/query_csources` endpoint.
+
+// Internal imports (std, crate)
+use crate::common::*;
+use crate::config::Config;
+
+// External imports (alphabetized)
+use agenterra_rmcp::handler::server::tool::IntoCallToolResult;
+use agenterra_rmcp::model::*;
+use schemars::JsonSchema;
+use serde::{Deserialize, Serialize};
+use std::collections::HashMap;
+use tracing::{debug, error, info, warn};
+use utoipa::ToSchema;
+
+/// Auto-generated unified parameters struct for `/query_csources` endpoint.
+/// Combines query parameters and request body properties into a single MCP interface.
+/// Spec:
+#[derive(Clone, Debug, Default, Deserialize, Serialize, JsonSchema, ToSchema)]
+pub struct QueryCsourcesParams {
+    #[schemars(description = r#"Comma separated list of URIs to be retrieved (query param)"#)]
+    pub id: Option<String>,
+    #[schemars(
+        description = r#"Regular expression that must be matched by Entity ids (query param)"#
+    )]
+    pub id_pattern: Option<String>,
+    #[schemars(
+        description = r#"Comma separated list of Entity type names to be retrieved (query param)"#
+    )]
+    pub r#type: Option<String>,
+    #[schemars(
+        description = r#"Comma separated list of attribute names (properties or relationships) to be retrieved (query param)"#
+    )]
+    pub attrs: Option<String>,
+    #[schemars(description = r#"Query (query param)"#)]
+    pub q: Option<String>,
+    #[schemars(description = r#"Geo-relationship (query param)"#)]
+    pub georel: Option<String>,
+    #[schemars(description = r#"Geometry (query param)"#)]
+    pub geometry: Option<String>,
+    #[schemars(description = r#"Coordinates serialized as a string (query param)"#)]
+    pub coordinates: Option<String>,
+    #[schemars(
+        description = r#"The name of the property that contains the geo-spatial data that will be used to resolve the geoquery (query param)"#
+    )]
+    pub geoproperty: Option<String>,
+    #[schemars(description = r#"Pagination limit (query param)"#)]
+    pub limit: Option<i32>,
+}
+
+// Implement Endpoint for generic handler
+impl Endpoint for QueryCsourcesParams {
+    fn path() -> &'static str {
+        "/csourceRegistrations/"
+    }
+
+    fn get_params(&self) -> HashMap<String, String> {
+        let mut params = HashMap::new();
+        if let Some(val) = &self.id {
+            params.insert("id".to_string(), val.to_string());
+        }
+        if let Some(val) = &self.id_pattern {
+            params.insert("idPattern".to_string(), val.to_string());
+        }
+        if let Some(val) = &self.r#type {
+            params.insert("r#type".to_string(), val.to_string());
+        }
+        if let Some(val) = &self.attrs {
+            params.insert("attrs".to_string(), val.to_string());
+        }
+        if let Some(val) = &self.q {
+            params.insert("q".to_string(), val.to_string());
+        }
+        if let Some(val) = &self.georel {
+            params.insert("georel".to_string(), val.to_string());
+        }
+        if let Some(val) = &self.geometry {
+            params.insert("geometry".to_string(), val.to_string());
+        }
+        if let Some(val) = &self.coordinates {
+            params.insert("coordinates".to_string(), val.to_string());
+        }
+        if let Some(val) = &self.geoproperty {
+            params.insert("geoproperty".to_string(), val.to_string());
+        }
+        if let Some(val) = &self.limit {
+            params.insert("limit".to_string(), val.to_string());
+        }
+        params
+    }
+}
+
+impl QueryCsourcesParams {
+    /// Extract query parameters for REST API calls
+    pub fn to_query_params(&self) -> HashMap<String, String> {
+        self.get_params()
+    }
+}
+
+#[derive(Clone, Debug, Serialize, Deserialize, JsonSchema, ToSchema)]
+pub struct QueryCsourcesResponse(pub serde_json::Value);
+
+impl IntoContents for QueryCsourcesResponse {
+    fn into_contents(self) -> Vec<Content> {
+        // Convert the response into a Vec<Content> as expected by MCP
+        // Panics only if serialization fails, which should be impossible for valid structs
+        vec![Content::json(self).expect("Failed to serialize QueryCsourcesResponse to Content")]
+    }
+}
+
+/// `/csourceRegistrations/` endpoint handler
+///
+/// Retrieve a set of context sources which matches a specific query from an NGSI-LD system
+#[doc = r#" - `id` (String, optional): Comma separated list of URIs to be retrieved - `id_pattern` (String, optional): Regular expression that must be matched by Entity ids - `type` (String, optional): Comma separated list of Entity type names to be retrieved - `attrs` (String, optional): Comma separated list of attribute names (properties or relationships) to be retrieved - `q` (String, optional): Query - `georel` (String, optional): Geo-relationship - `geometry` (String, optional): Geometry - `coordinates` (String, optional): Coordinates serialized as a string - `geoproperty` (String, optional): The name of the property that contains the geo-spatial data that will be used to resolve the geoquery - `limit` (i32, optional): Pagination limit"#]
+#[doc = r#"Verb: GET
+Path: /csourceRegistrations/
+Parameters: QueryCsourcesParams
+Responses:
+    200: Successful Operation
+    400: Bad input parameter
+    500: Internal Server Error
+    502: Bad Gateway
+    503: Service Unavailable
+    504: Gateway Timeout
+Tag: Context Sources"#]
+pub async fn query_csources_handler(
+    config: &Config,
+    params: &QueryCsourcesParams,
+) -> Result<CallToolResult, agenterra_rmcp::Error> {
+    // Log incoming request parameters and request details as structured JSON
+    info!(
+        target = "handler",
+        event = "incoming_request",
+        endpoint = "query_csources",
+        method = "GET",
+        path = "/csourceRegistrations/",
+        params = serde_json::to_string(params).unwrap_or_else(|e| {
+            warn!("Failed to serialize request params: {e}");
+            "{}".to_string()
+        })
+    );
+    debug!(
+        target = "handler",
+        event = "before_api_call",
+        endpoint = "query_csources"
+    );
+    let request_body = None;
+    let resp =
+        get_endpoint_response::<_, QueryCsourcesResponse>(config, params, "GET", request_body)
+            .await;
+
+    match &resp {
+        Ok(r) => {
+            info!(
+                target = "handler",
+                event = "api_response",
+                endpoint = "query_csources",
+                response = ?r
+            );
+        }
+        Err(e) => {
+            error!(target = "handler", event = "api_error", endpoint = "query_csources", error = ?e);
+        }
+    }
+
+    // Log outgoing API request as structured JSON
+    resp.and_then(|r| r.into_call_tool_result())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use serde_json;
+    #[test]
+    fn test_parameters_struct_serialization() {
+        let params = QueryCsourcesParams {
+            id: None,
+            id_pattern: None,
+            r#type: None,
+            attrs: None,
+            q: None,
+            georel: None,
+            geometry: None,
+            coordinates: None,
+            geoproperty: None,
+            limit: None,
+        };
+        let _ = serde_json::to_string(&params).expect("Serializing test params should not fail");
+    }
+}
