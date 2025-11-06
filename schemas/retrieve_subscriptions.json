@@ -1,15 +1,13 @@
 {
   "description": "Retrieves the subscriptions available in an NGSI-LD system",
   "operationId": "retrieve_subscriptions",
-  "parameters": [
-    {
-      "description": "Pagination limit",
-      "name": "limit",
-      "required": false,
-      "type": "i32"
-    }
-  ],
   "path": "/subscriptions/",
+  "requestBody": {
+    "schema": {}
+  },
+  "response": {
+    "schema": {}
+  },
   "tags": [
     "Context Subscription",
     "Subscriptions"

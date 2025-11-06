@@ -47,7 +47,7 @@ fn default_log_dir() -> PathBuf {
 }
 
 fn default_api_url() -> String {
-    "http://localhost:1026/".to_string()
+    "http://localhost:1026/ngsi-ld/v1".to_string()
 }
 
 fn default_sse_addr() -> std::net::SocketAddr {

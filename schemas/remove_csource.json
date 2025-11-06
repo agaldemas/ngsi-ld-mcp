@@ -1,15 +1,13 @@
 {
   "description": "Removes an specific context source registration within an NGSI-LD system",
   "operationId": "remove_csource",
-  "parameters": [
-    {
-      "description": "Registration Id",
-      "name": "registration_id",
-      "required": true,
-      "type": "String"
-    }
-  ],
   "path": "/csourceRegistrations/{registrationId}",
+  "requestBody": {
+    "schema": {}
+  },
+  "response": {
+    "schema": {}
+  },
   "tags": [
     "Context Sources",
     "CSourceRegistrations"

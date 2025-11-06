@@ -44,6 +44,8 @@ impl RetrieveCsourceSubscriptionsParams {
     }
 }
 
+// Removed RetrieveCsourceSubscriptionsRequestBody struct as it's no longer needed.
+// The request body is now constructed directly as a JSON object using original names.
 #[derive(Clone, Debug, Serialize, Deserialize, JsonSchema, ToSchema)]
 pub struct RetrieveCsourceSubscriptionsResponse(pub serde_json::Value);
 
@@ -77,6 +79,16 @@ pub async fn retrieve_csource_subscriptions_handler(
     config: &Config,
     params: &RetrieveCsourceSubscriptionsParams,
 ) -> Result<CallToolResult, agenterra_rmcp::Error> {
+    // Log incoming MCP request details for debugging
+    tracing::info!(
+        target = "mcp_request",
+        event = "incoming_mcp_request",
+        endpoint = "retrieve_csource_subscriptions",
+        method = "GET",
+        path = "/csourceSubscriptions/",
+        params = ?params
+    );
+
     // Log incoming request parameters and request details as structured JSON
     info!(
         target = "handler",

@@ -2,6 +2,12 @@
   "description": "Batch Entity creation",
   "operationId": "batch_entity_creation",
   "path": "/entityOperations/create",
+  "requestBody": {
+    "schema": {}
+  },
+  "response": {
+    "schema": {}
+  },
   "tags": [
     "Batch Operations",
     "Entities"

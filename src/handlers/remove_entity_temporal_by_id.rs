@@ -49,6 +49,8 @@ impl RemoveEntityTemporalByIdParams {
     }
 }
 
+// Removed RemoveEntityTemporalByIdRequestBody struct as it's no longer needed.
+// The request body is now constructed directly as a JSON object using original names.
 #[derive(Clone, Debug, Serialize, Deserialize, JsonSchema, ToSchema)]
 pub struct RemoveEntityTemporalByIdResponse(pub serde_json::Value);
 
@@ -66,7 +68,7 @@ impl IntoContents for RemoveEntityTemporalByIdResponse {
 /// `/temporal/entities/{entityId}` endpoint handler
 ///
 /// Removes the temporal representation of an Entity from an NGSI-LD system
-#[doc = r#" - `entity_id` (String, optional): Entity Id - `type` (String, optional): Entity Type"#]
+#[doc = r#" - `entityId` (String, optional): Entity Id - `type` (String, optional): Entity Type"#]
 #[doc = r#"Verb: GET
 Path: /temporal/entities/{entityId}
 Parameters: RemoveEntityTemporalByIdParams
@@ -82,6 +84,16 @@ pub async fn remove_entity_temporal_by_id_handler(
     config: &Config,
     params: &RemoveEntityTemporalByIdParams,
 ) -> Result<CallToolResult, agenterra_rmcp::Error> {
+    // Log incoming MCP request details for debugging
+    tracing::info!(
+        target = "mcp_request",
+        event = "incoming_mcp_request",
+        endpoint = "remove_entity_temporal_by_id",
+        method = "DELETE",
+        path = "/temporal/entities/{entityId}",
+        params = ?params
+    );
+
     // Log incoming request parameters and request details as structured JSON
     info!(
         target = "handler",

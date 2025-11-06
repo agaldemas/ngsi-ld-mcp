@@ -44,7 +44,7 @@ struct Args {
     log_dir: Option<String>,
 
     /// API URL for backend services
-    #[arg(long, default_value = "http://localhost:1026/")]
+    #[arg(long, default_value = "http://localhost:1026/ngsi-ld/v1")]
     api_url: String,
 
     /// Optional configuration file path (TOML format)

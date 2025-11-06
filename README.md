@@ -56,7 +56,7 @@ Options:
       --sse-addr <SSE_ADDR>                SSE server bind address [default: 127.0.0.1:3400]
       --sse-keep-alive <SSE_KEEP_ALIVE>    SSE keep-alive interval in seconds [default: 30]
       --log-dir <LOG_DIR>                  Log directory path [default: logs]
-      --api-url <API_URL>                  API URL for backend services [default: http://localhost:1026/]
+      --api-url <API_URL>                  API URL for backend services [default: http://localhost:1026/ngsi-ld/v1]
   -c, --config-file <CONFIG_FILE>          Optional configuration file path (TOML format)
   -h, --help                               Print help
   -V, --version                            Print version
@@ -81,7 +81,7 @@ If you prefer to use a configuration file (specified with `--config-file`), crea
 
 ```toml
 log_dir = "logs"
-api_url = "http://localhost:1026/"
+api_url = "http://localhost:1026/ngsi-ld/v1"
 transport = "stdio"
 sse_addr = "127.0.0.1:3400"
 sse_keep_alive = 30

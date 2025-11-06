@@ -44,6 +44,8 @@ impl RemoveSubscriptionParams {
     }
 }
 
+// Removed RemoveSubscriptionRequestBody struct as it's no longer needed.
+// The request body is now constructed directly as a JSON object using original names.
 #[derive(Clone, Debug, Serialize, Deserialize, JsonSchema, ToSchema)]
 pub struct RemoveSubscriptionResponse(pub serde_json::Value);
 
@@ -60,7 +62,7 @@ impl IntoContents for RemoveSubscriptionResponse {
 /// `/subscriptions/{subscriptionId}` endpoint handler
 ///
 /// Removes a specific Subscription from an NGSI-LD system
-#[doc = r#" - `subscription_id` (String, optional): Subscription Id"#]
+#[doc = r#" - `subscriptionId` (String, optional): Subscription Id"#]
 #[doc = r#"Verb: GET
 Path: /subscriptions/{subscriptionId}
 Parameters: RemoveSubscriptionParams
@@ -76,6 +78,16 @@ pub async fn remove_subscription_handler(
     config: &Config,
     params: &RemoveSubscriptionParams,
 ) -> Result<CallToolResult, agenterra_rmcp::Error> {
+    // Log incoming MCP request details for debugging
+    tracing::info!(
+        target = "mcp_request",
+        event = "incoming_mcp_request",
+        endpoint = "remove_subscription",
+        method = "DELETE",
+        path = "/subscriptions/{subscriptionId}",
+        params = ?params
+    );
+
     // Log incoming request parameters and request details as structured JSON
     info!(
         target = "handler",

@@ -20,6 +20,8 @@ use utoipa::ToSchema;
 pub struct BatchEntityUpsertParams {
     #[schemars(description = r#"Query parameter"#)]
     pub options: Option<String>,
+    /// The request body data (no validation - context broker will handle it)
+    pub data: Option<serde_json::Value>,
 }
 
 // Implement Endpoint for generic handler
@@ -44,6 +46,8 @@ impl BatchEntityUpsertParams {
     }
 }
 
+// Removed BatchEntityUpsertRequestBody struct as it's no longer needed.
+// The request body is now constructed directly as a JSON object using original names.
 #[derive(Clone, Debug, Serialize, Deserialize, JsonSchema, ToSchema)]
 pub struct BatchEntityUpsertResponse(pub serde_json::Value);
 
@@ -74,6 +78,16 @@ pub async fn batch_entity_upsert_handler(
     config: &Config,
     params: &BatchEntityUpsertParams,
 ) -> Result<CallToolResult, agenterra_rmcp::Error> {
+    // Log incoming MCP request details for debugging
+    tracing::info!(
+        target = "mcp_request",
+        event = "incoming_mcp_request",
+        endpoint = "batch_entity_upsert",
+        method = "POST",
+        path = "/entityOperations/upsert",
+        params = ?params
+    );
+
     // Log incoming request parameters and request details as structured JSON
     info!(
         target = "handler",
@@ -91,7 +105,7 @@ pub async fn batch_entity_upsert_handler(
         event = "before_api_call",
         endpoint = "batch_entity_upsert"
     );
-    let request_body = None;
+    let request_body = params.data.clone();
     let resp =
         get_endpoint_response::<_, BatchEntityUpsertResponse>(config, params, "POST", request_body)
             .await;
@@ -120,7 +134,10 @@ mod tests {
     use serde_json;
     #[test]
     fn test_parameters_struct_serialization() {
-        let params = BatchEntityUpsertParams { options: None };
+        let params = BatchEntityUpsertParams {
+            options: None,
+            data: None,
+        };
         let _ = serde_json::to_string(&params).expect("Serializing test params should not fail");
     }
 }

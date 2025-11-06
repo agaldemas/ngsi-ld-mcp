@@ -1,33 +1,13 @@
 {
   "description": "Retrieve an specific Entity from an NGSI-LD system. It's possible to specify the Entity attributes to be retrieved by using query parameters",
   "operationId": "retrieve_entity_by_id",
-  "parameters": [
-    {
-      "description": "Entity Id",
-      "name": "entity_id",
-      "required": true,
-      "type": "String"
-    },
-    {
-      "description": "Comma separated list of attribute names (properties or relationships) to be retrieved",
-      "name": "attrs",
-      "required": false,
-      "type": "String"
-    },
-    {
-      "description": "Entity Type",
-      "name": "type",
-      "required": false,
-      "type": "String"
-    },
-    {
-      "description": "Options dictionary",
-      "name": "options",
-      "required": false,
-      "type": "String"
-    }
-  ],
   "path": "/entities/{entityId}",
+  "requestBody": {
+    "schema": {}
+  },
+  "response": {
+    "schema": {}
+  },
   "tags": [
     "Context Information",
     "Entities"

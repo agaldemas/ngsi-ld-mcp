@@ -1,0 +1,15 @@
+{
+  "description": "5.7.5 Retrieve Available Entity Types. This operation allows retrieving a list of NGSI-LD entity types for which entity instances exist within the NGSI-LD system. 5.7.6 Retrieve Details of Available Entity Types. This operation allows retrieving a list with a detailed representation of NGSI-LD entity types for which entity instances exist within the NGSI-LD system.",
+  "operationId": "retrieve_entity_types",
+  "path": "/types",
+  "requestBody": {
+    "schema": {}
+  },
+  "response": {
+    "schema": {}
+  },
+  "summary": "Retrieve available entity types",
+  "tags": [
+    "Context Information Consumption"
+  ]
+}

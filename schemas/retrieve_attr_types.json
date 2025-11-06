@@ -1,0 +1,46 @@
+{
+  "description": "5.7.8 Retrieve Available Attributes. This operation allows retrieving a list of NGSI-LD attributes that belong to entity instances existing within the NGSI-LD system. 5.7.9 Retrieve Details of Available Attributes. This operation allows retrieving a list with a detailed representation of NGSI-LD attributes that belong to entity instances existing within the NGSI-LD system.",
+  "operationId": "retrieve_attr_types",
+  "path": "/attributes",
+  "requestBody": {
+    "schema": {}
+  },
+  "response": {
+    "schema": {
+      "additional_properties": true,
+      "all_of": null,
+      "any_of": null,
+      "default": null,
+      "deprecated": null,
+      "description": "Simplified composition schema",
+      "discriminator": null,
+      "enum": null,
+      "example": null,
+      "external_docs": null,
+      "format": null,
+      "items": null,
+      "max_items": null,
+      "max_length": null,
+      "maximum": null,
+      "min_items": null,
+      "min_length": null,
+      "minimum": null,
+      "not": null,
+      "nullable": null,
+      "one_of": null,
+      "pattern": null,
+      "properties": null,
+      "read_only": null,
+      "required": null,
+      "title": null,
+      "type": "object",
+      "unique_items": null,
+      "write_only": null,
+      "xml": null
+    }
+  },
+  "summary": "Available attributes",
+  "tags": [
+    "Context Information Consumption"
+  ]
+}

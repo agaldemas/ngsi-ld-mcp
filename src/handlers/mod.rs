@@ -25,11 +25,15 @@ pub mod remove_entity_temporal_attr;
 pub mod remove_entity_temporal_attr_instance;
 pub mod remove_entity_temporal_by_id;
 pub mod remove_subscription;
+pub mod retrieve_attr_type_info;
+pub mod retrieve_attr_types;
 pub mod retrieve_csource;
 pub mod retrieve_csource_subscriptions;
 pub mod retrieve_csource_subscriptions_by_id;
 pub mod retrieve_entity_by_id;
 pub mod retrieve_entity_temporal_by_id;
+pub mod retrieve_entity_type_info;
+pub mod retrieve_entity_types;
 pub mod retrieve_subscription_by_id;
 pub mod retrieve_subscriptions;
 pub mod update_csource_subscription;
@@ -69,6 +73,26 @@ impl McpServer {
         Ok(CallToolResult::success(vec![Content::text(
             "The MCP server is alive!",
         )]))
+    }
+    /// MCP API `/retrieve_attr_types` endpoint handler
+    #[tool(
+        description = r#"Available attributes - 5.7.8 Retrieve Available Attributes. This operation allows retrieving a list of NGSI-LD attributes that belong to entity instances existing within the NGSI-LD system. 5.7.9 Retrieve Details of Available Attributes. This operation allows retrieving a list with a detailed representation of NGSI-LD attributes that belong to entity instances existing within the NGSI-LD system. - Context Information Consumption"#
+    )]
+    pub async fn retrieve_attr_types(
+        &self,
+        Parameters(params): Parameters<retrieve_attr_types::RetrieveAttrTypesParams>,
+    ) -> Result<CallToolResult, McpError> {
+        retrieve_attr_types::retrieve_attr_types_handler(&self.config, &params).await
+    }
+    /// MCP API `/retrieve_attr_type_info` endpoint handler
+    #[tool(
+        description = r#"Details about available attribute - 5.7.10 Retrieve Available Attribute Information. This operation allows retrieving detailed attribute information about a specified NGSI-LD attribute that belongs to entity instances existing within the NGSI-LD system. The detailed representation includes the attribute name (as short name if available in the provided @context) and the type names for which entity instances exist that have the respective attribute, a count of available attribute instances and a list of types the attribute can have (e.g. Property, Relationship or GeoProperty). - Context Information Consumption"#
+    )]
+    pub async fn retrieve_attr_type_info(
+        &self,
+        Parameters(params): Parameters<retrieve_attr_type_info::RetrieveAttrTypeInfoParams>,
+    ) -> Result<CallToolResult, McpError> {
+        retrieve_attr_type_info::retrieve_attr_type_info_handler(&self.config, &params).await
     }
     /// MCP API `/query_csources` endpoint handler
     #[tool(
@@ -447,6 +471,26 @@ impl McpServer {
         )
         .await
     }
+    /// MCP API `/retrieve_entity_types` endpoint handler
+    #[tool(
+        description = r#"Retrieve available entity types - 5.7.5 Retrieve Available Entity Types. This operation allows retrieving a list of NGSI-LD entity types for which entity instances exist within the NGSI-LD system. 5.7.6 Retrieve Details of Available Entity Types. This operation allows retrieving a list with a detailed representation of NGSI-LD entity types for which entity instances exist within the NGSI-LD system. - Context Information Consumption"#
+    )]
+    pub async fn retrieve_entity_types(
+        &self,
+        Parameters(params): Parameters<retrieve_entity_types::RetrieveEntityTypesParams>,
+    ) -> Result<CallToolResult, McpError> {
+        retrieve_entity_types::retrieve_entity_types_handler(&self.config, &params).await
+    }
+    /// MCP API `/retrieve_entity_type_info` endpoint handler
+    #[tool(
+        description = r#"Details about available entity type - 5.7.7 Retrieve Available Entity Type information. This operation allows retrieving detailed entity type information about a specified NGSI-LD entity type for which entity instances exist within the NGSI-LD system. The detailed representation includes the type name (as short name if available in the provided @context), the count of available entity instances and details about attributes that existing instances of this entity type have, including their name (as short name if available in the provided @context) and a list of types the attribute can have (e.g. Property, Relationship or GeoProperty). - Context Information Consumption"#
+    )]
+    pub async fn retrieve_entity_type_info(
+        &self,
+        Parameters(params): Parameters<retrieve_entity_type_info::RetrieveEntityTypeInfoParams>,
+    ) -> Result<CallToolResult, McpError> {
+        retrieve_entity_type_info::retrieve_entity_type_info_handler(&self.config, &params).await
+    }
 }
 
 #[agenterra_rmcp::tool_handler]
@@ -491,6 +535,32 @@ impl ServerHandler for McpServer {
     ) -> impl Future<Output = Result<ListResourcesResult, McpError>> + Send + '_ {
         use agenterra_rmcp::model::{Annotated, RawResource};
         let resources = vec![
+            Annotated {
+                raw: RawResource {
+                    uri: format!("/schema/{}", "retrieve_attr_types"),
+                    name: "retrieve_attr_types".to_string(),
+                    description: Some(
+                        "JSON schema for the /retrieve_attr_types endpoint (fields, types, docs, envelope)"
+                            .to_string(),
+                    ),
+                    mime_type: Some("application/json".to_string()),
+                    size: None,
+                },
+                annotations: Default::default(),
+            },
+            Annotated {
+                raw: RawResource {
+                    uri: format!("/schema/{}", "retrieve_attr_type_info"),
+                    name: "retrieve_attr_type_info".to_string(),
+                    description: Some(
+                        "JSON schema for the /retrieve_attr_type_info endpoint (fields, types, docs, envelope)"
+                            .to_string(),
+                    ),
+                    mime_type: Some("application/json".to_string()),
+                    size: None,
+                },
+                annotations: Default::default(),
+            },
             Annotated {
                 raw: RawResource {
                     uri: format!("/schema/{}", "query_csources"),
@@ -933,6 +1003,32 @@ impl ServerHandler for McpServer {
                 },
                 annotations: Default::default(),
             },
+            Annotated {
+                raw: RawResource {
+                    uri: format!("/schema/{}", "retrieve_entity_types"),
+                    name: "retrieve_entity_types".to_string(),
+                    description: Some(
+                        "JSON schema for the /retrieve_entity_types endpoint (fields, types, docs, envelope)"
+                            .to_string(),
+                    ),
+                    mime_type: Some("application/json".to_string()),
+                    size: None,
+                },
+                annotations: Default::default(),
+            },
+            Annotated {
+                raw: RawResource {
+                    uri: format!("/schema/{}", "retrieve_entity_type_info"),
+                    name: "retrieve_entity_type_info".to_string(),
+                    description: Some(
+                        "JSON schema for the /retrieve_entity_type_info endpoint (fields, types, docs, envelope)"
+                            .to_string(),
+                    ),
+                    mime_type: Some("application/json".to_string()),
+                    size: None,
+                },
+                annotations: Default::default(),
+            },
         ];
         std::future::ready(Ok(ListResourcesResult {
             resources,
@@ -952,6 +1048,10 @@ impl ServerHandler for McpServer {
         let result = if let Some(endpoint) = uri.strip_prefix(prefix) {
             let ep_lower = endpoint.to_lowercase();
             let schema_json = match ep_lower.as_str() {
+                "retrieve_attr_types" => include_str!("../../schemas/retrieve_attr_types.json"),
+                "retrieve_attr_type_info" => {
+                    include_str!("../../schemas/retrieve_attr_type_info.json")
+                }
                 "query_csources" => include_str!("../../schemas/query_csources.json"),
                 "register_csource" => include_str!("../../schemas/register_csource.json"),
                 "retrieve_csource" => include_str!("../../schemas/retrieve_csource.json"),
@@ -1015,6 +1115,10 @@ impl ServerHandler for McpServer {
                 }
                 "modify_entity_temporal_attr_instance" => {
                     include_str!("../../schemas/modify_entity_temporal_attr_instance.json")
+                }
+                "retrieve_entity_types" => include_str!("../../schemas/retrieve_entity_types.json"),
+                "retrieve_entity_type_info" => {
+                    include_str!("../../schemas/retrieve_entity_type_info.json")
                 }
                 _ => {
                     return std::future::ready(Err(McpError::resource_not_found(

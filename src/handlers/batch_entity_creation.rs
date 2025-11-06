@@ -17,7 +17,10 @@ use utoipa::ToSchema;
 /// Combines query parameters and request body properties into a single MCP interface.
 /// Spec:
 #[derive(Clone, Debug, Default, Deserialize, Serialize, JsonSchema, ToSchema)]
-pub struct BatchEntityCreationParams {}
+pub struct BatchEntityCreationParams {
+    /// The request body data (no validation - context broker will handle it)
+    pub data: Option<serde_json::Value>,
+}
 
 // Implement Endpoint for generic handler
 impl Endpoint for BatchEntityCreationParams {
@@ -32,6 +35,8 @@ impl Endpoint for BatchEntityCreationParams {
 
 impl BatchEntityCreationParams {}
 
+// Removed BatchEntityCreationRequestBody struct as it's no longer needed.
+// The request body is now constructed directly as a JSON object using original names.
 #[derive(Clone, Debug, Serialize, Deserialize, JsonSchema, ToSchema)]
 pub struct BatchEntityCreationResponse(pub serde_json::Value);
 
@@ -64,6 +69,16 @@ pub async fn batch_entity_creation_handler(
     config: &Config,
     params: &BatchEntityCreationParams,
 ) -> Result<CallToolResult, agenterra_rmcp::Error> {
+    // Log incoming MCP request details for debugging
+    tracing::info!(
+        target = "mcp_request",
+        event = "incoming_mcp_request",
+        endpoint = "batch_entity_creation",
+        method = "POST",
+        path = "/entityOperations/create",
+        params = ?params
+    );
+
     // Log incoming request parameters and request details as structured JSON
     info!(
         target = "handler",
@@ -81,7 +96,7 @@ pub async fn batch_entity_creation_handler(
         event = "before_api_call",
         endpoint = "batch_entity_creation"
     );
-    let request_body = None;
+    let request_body = params.data.clone();
     let resp = get_endpoint_response::<_, BatchEntityCreationResponse>(
         config,
         params,
@@ -114,7 +129,7 @@ mod tests {
     use serde_json;
     #[test]
     fn test_parameters_struct_serialization() {
-        let params = BatchEntityCreationParams {};
+        let params = BatchEntityCreationParams { data: None };
         let _ = serde_json::to_string(&params).expect("Serializing test params should not fail");
     }
 }

@@ -17,7 +17,10 @@ use utoipa::ToSchema;
 /// Combines query parameters and request body properties into a single MCP interface.
 /// Spec:
 #[derive(Clone, Debug, Default, Deserialize, Serialize, JsonSchema, ToSchema)]
-pub struct CreateEntityParams {}
+pub struct CreateEntityParams {
+    /// The request body data (no validation - context broker will handle it)
+    pub data: Option<serde_json::Value>,
+}
 
 // Implement Endpoint for generic handler
 impl Endpoint for CreateEntityParams {
@@ -32,6 +35,8 @@ impl Endpoint for CreateEntityParams {
 
 impl CreateEntityParams {}
 
+// Removed CreateEntityRequestBody struct as it's no longer needed.
+// The request body is now constructed directly as a JSON object using original names.
 #[derive(Clone, Debug, Serialize, Deserialize, JsonSchema, ToSchema)]
 pub struct CreateEntityResponse(pub serde_json::Value);
 
@@ -61,6 +66,16 @@ pub async fn create_entity_handler(
     config: &Config,
     params: &CreateEntityParams,
 ) -> Result<CallToolResult, agenterra_rmcp::Error> {
+    // Log incoming MCP request details for debugging
+    tracing::info!(
+        target = "mcp_request",
+        event = "incoming_mcp_request",
+        endpoint = "create_entity",
+        method = "POST",
+        path = "/entities/",
+        params = ?params
+    );
+
     // Log incoming request parameters and request details as structured JSON
     info!(
         target = "handler",
@@ -78,7 +93,7 @@ pub async fn create_entity_handler(
         event = "before_api_call",
         endpoint = "create_entity"
     );
-    let request_body = None;
+    let request_body = params.data.clone();
     let resp =
         get_endpoint_response::<_, CreateEntityResponse>(config, params, "POST", request_body)
             .await;
@@ -107,7 +122,7 @@ mod tests {
     use serde_json;
     #[test]
     fn test_parameters_struct_serialization() {
-        let params = CreateEntityParams {};
+        let params = CreateEntityParams { data: None };
         let _ = serde_json::to_string(&params).expect("Serializing test params should not fail");
     }
 }

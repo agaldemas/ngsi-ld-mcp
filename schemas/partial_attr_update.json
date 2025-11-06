@@ -1,21 +1,13 @@
 {
   "description": "Update existing Entity attributes within an NGSI-LD system",
   "operationId": "partial_attr_update",
-  "parameters": [
-    {
-      "description": "Entity Id",
-      "name": "entity_id",
-      "required": true,
-      "type": "String"
-    },
-    {
-      "description": "Attribute Id",
-      "name": "attr_id",
-      "required": true,
-      "type": "String"
-    }
-  ],
   "path": "/entities/{entityId}/attrs/{attrId}",
+  "requestBody": {
+    "schema": {}
+  },
+  "response": {
+    "schema": {}
+  },
   "tags": [
     "Context Information",
     "Entities"

@@ -49,6 +49,8 @@ impl PartialAttrUpdateParams {
     }
 }
 
+// Removed PartialAttrUpdateRequestBody struct as it's no longer needed.
+// The request body is now constructed directly as a JSON object using original names.
 #[derive(Clone, Debug, Serialize, Deserialize, JsonSchema, ToSchema)]
 pub struct PartialAttrUpdateResponse(pub serde_json::Value);
 
@@ -63,7 +65,7 @@ impl IntoContents for PartialAttrUpdateResponse {
 /// `/entities/{entityId}/attrs/{attrId}` endpoint handler
 ///
 /// Update existing Entity attributes within an NGSI-LD system
-#[doc = r#" - `entity_id` (String, optional): Entity Id - `attr_id` (String, optional): Attribute Id"#]
+#[doc = r#" - `entityId` (String, optional): Entity Id - `attrId` (String, optional): Attribute Id"#]
 #[doc = r#"Verb: GET
 Path: /entities/{entityId}/attrs/{attrId}
 Parameters: PartialAttrUpdateParams
@@ -79,6 +81,16 @@ pub async fn partial_attr_update_handler(
     config: &Config,
     params: &PartialAttrUpdateParams,
 ) -> Result<CallToolResult, agenterra_rmcp::Error> {
+    // Log incoming MCP request details for debugging
+    tracing::info!(
+        target = "mcp_request",
+        event = "incoming_mcp_request",
+        endpoint = "partial_attr_update",
+        method = "PATCH",
+        path = "/entities/{entityId}/attrs/{attrId}",
+        params = ?params
+    );
+
     // Log incoming request parameters and request details as structured JSON
     info!(
         target = "handler",

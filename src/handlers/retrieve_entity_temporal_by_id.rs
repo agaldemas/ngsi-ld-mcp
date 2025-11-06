@@ -88,6 +88,8 @@ impl RetrieveEntityTemporalByIdParams {
     }
 }
 
+// Removed RetrieveEntityTemporalByIdRequestBody struct as it's no longer needed.
+// The request body is now constructed directly as a JSON object using original names.
 #[derive(Clone, Debug, Serialize, Deserialize, JsonSchema, ToSchema)]
 pub struct RetrieveEntityTemporalByIdResponse(pub serde_json::Value);
 
@@ -105,7 +107,7 @@ impl IntoContents for RetrieveEntityTemporalByIdResponse {
 /// `/temporal/entities/{entityId}` endpoint handler
 ///
 /// Retrieve the temporal representation of an specific Entity from an NGSI-LD system. It's possible to specify the Entity attributes to be retrieved by using query parameters
-#[doc = r#" - `entity_id` (String, optional): Entity Id - `attrs` (String, optional): Comma separated list of attribute names (properties or relationships) to be retrieved - `type` (String, optional): Entity Type - `options` (String, optional): Options dictionary - `timerel` (String, optional): Time relationship - `timeproperty` (String, optional): The name of the property that contains the temporal data that will be used to resolve the temporal query - `time` (String, optional): start time for temporal query - `end_time` (String, optional): end time for temporal query - `last_n` (i32, optional): Only retrieve last N instances"#]
+#[doc = r#" - `entityId` (String, optional): Entity Id - `attrs` (String, optional): Comma separated list of attribute names (properties or relationships) to be retrieved - `type` (String, optional): Entity Type - `options` (String, optional): Options dictionary - `timerel` (String, optional): Time relationship - `timeproperty` (String, optional): The name of the property that contains the temporal data that will be used to resolve the temporal query - `time` (String, optional): start time for temporal query - `endTime` (String, optional): end time for temporal query - `lastN` (i32, optional): Only retrieve last N instances"#]
 #[doc = r#"Verb: GET
 Path: /temporal/entities/{entityId}
 Parameters: RetrieveEntityTemporalByIdParams
@@ -121,6 +123,16 @@ pub async fn retrieve_entity_temporal_by_id_handler(
     config: &Config,
     params: &RetrieveEntityTemporalByIdParams,
 ) -> Result<CallToolResult, agenterra_rmcp::Error> {
+    // Log incoming MCP request details for debugging
+    tracing::info!(
+        target = "mcp_request",
+        event = "incoming_mcp_request",
+        endpoint = "retrieve_entity_temporal_by_id",
+        method = "GET",
+        path = "/temporal/entities/{entityId}",
+        params = ?params
+    );
+
     // Log incoming request parameters and request details as structured JSON
     info!(
         target = "handler",

@@ -44,6 +44,8 @@ impl UpdateEntityAttrsParams {
     }
 }
 
+// Removed UpdateEntityAttrsRequestBody struct as it's no longer needed.
+// The request body is now constructed directly as a JSON object using original names.
 #[derive(Clone, Debug, Serialize, Deserialize, JsonSchema, ToSchema)]
 pub struct UpdateEntityAttrsResponse(pub serde_json::Value);
 
@@ -58,7 +60,7 @@ impl IntoContents for UpdateEntityAttrsResponse {
 /// `/entities/{entityId}/attrs/` endpoint handler
 ///
 /// Update existing Entity attributes within an NGSI-LD system
-#[doc = r#" - `entity_id` (String, optional): Entity Id"#]
+#[doc = r#" - `entityId` (String, optional): Entity Id"#]
 #[doc = r#"Verb: GET
 Path: /entities/{entityId}/attrs/
 Parameters: UpdateEntityAttrsParams
@@ -74,6 +76,16 @@ pub async fn update_entity_attrs_handler(
     config: &Config,
     params: &UpdateEntityAttrsParams,
 ) -> Result<CallToolResult, agenterra_rmcp::Error> {
+    // Log incoming MCP request details for debugging
+    tracing::info!(
+        target = "mcp_request",
+        event = "incoming_mcp_request",
+        endpoint = "update_entity_attrs",
+        method = "PATCH",
+        path = "/entities/{entityId}/attrs/",
+        params = ?params
+    );
+
     // Log incoming request parameters and request details as structured JSON
     info!(
         target = "handler",

@@ -44,6 +44,8 @@ impl RetrieveCsourceParams {
     }
 }
 
+// Removed RetrieveCsourceRequestBody struct as it's no longer needed.
+// The request body is now constructed directly as a JSON object using original names.
 #[derive(Clone, Debug, Serialize, Deserialize, JsonSchema, ToSchema)]
 pub struct RetrieveCsourceResponse(pub serde_json::Value);
 
@@ -58,7 +60,7 @@ impl IntoContents for RetrieveCsourceResponse {
 /// `/csourceRegistrations/{registrationId}` endpoint handler
 ///
 /// Retrieves a specific context source registration from an NGSI-LD system
-#[doc = r#" - `registration_id` (String, optional): Registration Id"#]
+#[doc = r#" - `registrationId` (String, optional): Registration Id"#]
 #[doc = r#"Verb: GET
 Path: /csourceRegistrations/{registrationId}
 Parameters: RetrieveCsourceParams
@@ -74,6 +76,16 @@ pub async fn retrieve_csource_handler(
     config: &Config,
     params: &RetrieveCsourceParams,
 ) -> Result<CallToolResult, agenterra_rmcp::Error> {
+    // Log incoming MCP request details for debugging
+    tracing::info!(
+        target = "mcp_request",
+        event = "incoming_mcp_request",
+        endpoint = "retrieve_csource",
+        method = "GET",
+        path = "/csourceRegistrations/{registrationId}",
+        params = ?params
+    );
+
     // Log incoming request parameters and request details as structured JSON
     info!(
         target = "handler",

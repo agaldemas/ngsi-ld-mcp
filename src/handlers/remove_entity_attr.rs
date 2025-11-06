@@ -49,6 +49,8 @@ impl RemoveEntityAttrParams {
     }
 }
 
+// Removed RemoveEntityAttrRequestBody struct as it's no longer needed.
+// The request body is now constructed directly as a JSON object using original names.
 #[derive(Clone, Debug, Serialize, Deserialize, JsonSchema, ToSchema)]
 pub struct RemoveEntityAttrResponse(pub serde_json::Value);
 
@@ -63,7 +65,7 @@ impl IntoContents for RemoveEntityAttrResponse {
 /// `/entities/{entityId}/attrs/{attrId}` endpoint handler
 ///
 /// Removes an existing Entity attribute within an NGSI-LD system
-#[doc = r#" - `entity_id` (String, optional): Entity Id - `attr_id` (String, optional): Attribute Id"#]
+#[doc = r#" - `entityId` (String, optional): Entity Id - `attrId` (String, optional): Attribute Id"#]
 #[doc = r#"Verb: GET
 Path: /entities/{entityId}/attrs/{attrId}
 Parameters: RemoveEntityAttrParams
@@ -79,6 +81,16 @@ pub async fn remove_entity_attr_handler(
     config: &Config,
     params: &RemoveEntityAttrParams,
 ) -> Result<CallToolResult, agenterra_rmcp::Error> {
+    // Log incoming MCP request details for debugging
+    tracing::info!(
+        target = "mcp_request",
+        event = "incoming_mcp_request",
+        endpoint = "remove_entity_attr",
+        method = "DELETE",
+        path = "/entities/{entityId}/attrs/{attrId}",
+        params = ?params
+    );
+
     // Log incoming request parameters and request details as structured JSON
     info!(
         target = "handler",

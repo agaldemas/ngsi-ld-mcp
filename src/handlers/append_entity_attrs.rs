@@ -24,6 +24,8 @@ pub struct AppendEntityAttrsParams {
         description = r#"Indicates that no attribute overwrite shall be performed (query param)"#
     )]
     pub options: Option<String>,
+    /// The request body data (no validation - context broker will handle it)
+    pub data: Option<serde_json::Value>,
 }
 
 // Implement Endpoint for generic handler
@@ -51,6 +53,8 @@ impl AppendEntityAttrsParams {
     }
 }
 
+// Removed AppendEntityAttrsRequestBody struct as it's no longer needed.
+// The request body is now constructed directly as a JSON object using original names.
 #[derive(Clone, Debug, Serialize, Deserialize, JsonSchema, ToSchema)]
 pub struct AppendEntityAttrsResponse(pub serde_json::Value);
 
@@ -65,7 +69,7 @@ impl IntoContents for AppendEntityAttrsResponse {
 /// `/entities/{entityId}/attrs/` endpoint handler
 ///
 /// Append new Entity attributes to an existing Entity within an NGSI-LD system
-#[doc = r#" - `entity_id` (String, optional): Entity Id - `options` (String, optional): Indicates that no attribute overwrite shall be performed"#]
+#[doc = r#" - `entityId` (String, optional): Entity Id - `options` (String, optional): Indicates that no attribute overwrite shall be performed"#]
 #[doc = r#"Verb: GET
 Path: /entities/{entityId}/attrs/
 Parameters: AppendEntityAttrsParams
@@ -81,6 +85,16 @@ pub async fn append_entity_attrs_handler(
     config: &Config,
     params: &AppendEntityAttrsParams,
 ) -> Result<CallToolResult, agenterra_rmcp::Error> {
+    // Log incoming MCP request details for debugging
+    tracing::info!(
+        target = "mcp_request",
+        event = "incoming_mcp_request",
+        endpoint = "append_entity_attrs",
+        method = "POST",
+        path = "/entities/{entityId}/attrs/",
+        params = ?params
+    );
+
     // Log incoming request parameters and request details as structured JSON
     info!(
         target = "handler",
@@ -98,7 +112,7 @@ pub async fn append_entity_attrs_handler(
         event = "before_api_call",
         endpoint = "append_entity_attrs"
     );
-    let request_body = None;
+    let request_body = params.data.clone();
     let resp =
         get_endpoint_response::<_, AppendEntityAttrsResponse>(config, params, "POST", request_body)
             .await;
@@ -130,6 +144,7 @@ mod tests {
         let params = AppendEntityAttrsParams {
             entity_id: None,
             options: None,
+            data: None,
         };
         let _ = serde_json::to_string(&params).expect("Serializing test params should not fail");
     }

@@ -2,6 +2,12 @@
   "description": "Registers a new context source within an NGSI-LD system",
   "operationId": "register_csource",
   "path": "/csourceRegistrations/",
+  "requestBody": {
+    "schema": {}
+  },
+  "response": {
+    "schema": {}
+  },
   "tags": [
     "Context Sources",
     "CSourceRegistrations"

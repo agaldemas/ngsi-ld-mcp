@@ -32,14 +32,16 @@ pub struct QueryTemporalEntitiesParams {
         description = r#"Comma separated list of attribute names (properties or relationships) to be retrieved (query param)"#
     )]
     pub attrs: Option<String>,
-    #[schemars(description = r#"Query (query param)"#)]
+    #[schemars(description = r#"A query expression, composed of a list of statements
+separated by `;`, i.e., q=statement1;statement2;statement3.
+See [Simple Query Language specification](#simple_query_language). (query param)"#)]
     pub q: Option<String>,
     #[schemars(description = r#"Geo-relationship (query param)"#)]
-    pub georel: Option<String>,
+    pub georel: Option<serde_json::Value>,
     #[schemars(description = r#"Geometry (query param)"#)]
     pub geometry: Option<String>,
     #[schemars(description = r#"Coordinates serialized as a string (query param)"#)]
-    pub coordinates: Option<String>,
+    pub coordinates: Option<serde_json::Value>,
     #[schemars(
         description = r#"The name of the property that contains the geo-spatial data that will be used to resolve the geoquery (query param)"#
     )]
@@ -79,7 +81,7 @@ impl Endpoint for QueryTemporalEntitiesParams {
             params.insert("idPattern".to_string(), val.to_string());
         }
         if let Some(val) = &self.r#type {
-            params.insert("r#type".to_string(), val.to_string());
+            params.insert("type".to_string(), val.to_string());
         }
         if let Some(val) = &self.attrs {
             params.insert("attrs".to_string(), val.to_string());
@@ -134,6 +136,8 @@ impl QueryTemporalEntitiesParams {
     }
 }
 
+// Removed QueryTemporalEntitiesRequestBody struct as it's no longer needed.
+// The request body is now constructed directly as a JSON object using original names.
 #[derive(Clone, Debug, Serialize, Deserialize, JsonSchema, ToSchema)]
 pub struct QueryTemporalEntitiesResponse(pub serde_json::Value);
 
@@ -151,7 +155,7 @@ impl IntoContents for QueryTemporalEntitiesResponse {
 /// `/temporal/entities/` endpoint handler
 ///
 /// Query temporal evolution of Entities from an NGSI-LD system
-#[doc = r#" - `id` (String, optional): Comma separated list of URIs to be retrieved - `id_pattern` (String, optional): Regular expression that must be matched by Entity ids - `type` (String, optional): Comma separated list of Entity type names to be retrieved - `attrs` (String, optional): Comma separated list of attribute names (properties or relationships) to be retrieved - `q` (String, optional): Query - `georel` (String, optional): Geo-relationship - `geometry` (String, optional): Geometry - `coordinates` (String, optional): Coordinates serialized as a string - `geoproperty` (String, optional): The name of the property that contains the geo-spatial data that will be used to resolve the geoquery - `timerel` (String, optional): Time relationship - `timeproperty` (String, optional): The name of the property that contains the temporal data that will be used to resolve the temporal query - `time` (String, optional): start time for temporal query - `end_time` (String, optional): end time for temporal query - `csf` (String, optional): Context Source Filter - `limit` (i32, optional): Pagination limit - `options` (String, optional): Options dictionary - `last_n` (i32, optional): Only retrieve last N instances"#]
+#[doc = r#" - `id` (String, optional): Comma separated list of URIs to be retrieved - `idPattern` (String, optional): Regular expression that must be matched by Entity ids - `type` (String, optional): Comma separated list of Entity type names to be retrieved - `attrs` (String, optional): Comma separated list of attribute names (properties or relationships) to be retrieved - `q` (String, optional): A query expression, composed of a list of statements separated by `;`, i.e., q=statement1;statement2;statement3. See &#91;Simple Query Language specification&#93;(#simple_query_language). - `georel` (serde_json::Value, optional): Geo-relationship - `geometry` (String, optional): Geometry - `coordinates` (serde_json::Value, optional): Coordinates serialized as a string - `geoproperty` (String, optional): The name of the property that contains the geo-spatial data that will be used to resolve the geoquery - `timerel` (String, optional): Time relationship - `timeproperty` (String, optional): The name of the property that contains the temporal data that will be used to resolve the temporal query - `time` (String, optional): start time for temporal query - `endTime` (String, optional): end time for temporal query - `csf` (String, optional): Context Source Filter - `limit` (i32, optional): Pagination limit - `options` (String, optional): Options dictionary - `lastN` (i32, optional): Only retrieve last N instances"#]
 #[doc = r#"Verb: GET
 Path: /temporal/entities/
 Parameters: QueryTemporalEntitiesParams
@@ -167,6 +171,16 @@ pub async fn query_temporal_entities_handler(
     config: &Config,
     params: &QueryTemporalEntitiesParams,
 ) -> Result<CallToolResult, agenterra_rmcp::Error> {
+    // Log incoming MCP request details for debugging
+    tracing::info!(
+        target = "mcp_request",
+        event = "incoming_mcp_request",
+        endpoint = "query_temporal_entities",
+        method = "GET",
+        path = "/temporal/entities/",
+        params = ?params
+    );
+
     // Log incoming request parameters and request details as structured JSON
     info!(
         target = "handler",

@@ -2,6 +2,12 @@
   "description": "Batch Entity delete",
   "operationId": "batch_entity_delete",
   "path": "/entityOperations/delete",
+  "requestBody": {
+    "schema": {}
+  },
+  "response": {
+    "schema": {}
+  },
   "tags": [
     "Batch Operations",
     "Entities"

@@ -20,6 +20,8 @@ use utoipa::ToSchema;
 pub struct AddTemporalEntityAttrsParams {
     #[schemars(description = r#"Entity Id (query param)"#)]
     pub entity_id: Option<String>,
+    /// The request body data (no validation - context broker will handle it)
+    pub data: Option<serde_json::Value>,
 }
 
 // Implement Endpoint for generic handler
@@ -44,6 +46,8 @@ impl AddTemporalEntityAttrsParams {
     }
 }
 
+// Removed AddTemporalEntityAttrsRequestBody struct as it's no longer needed.
+// The request body is now constructed directly as a JSON object using original names.
 #[derive(Clone, Debug, Serialize, Deserialize, JsonSchema, ToSchema)]
 pub struct AddTemporalEntityAttrsResponse(pub serde_json::Value);
 
@@ -61,7 +65,7 @@ impl IntoContents for AddTemporalEntityAttrsResponse {
 /// `/temporal/entities/{entityId}/attrs/` endpoint handler
 ///
 /// Add new attributes to an existing Temporal Entity within an NGSI-LD system
-#[doc = r#" - `entity_id` (String, optional): Entity Id"#]
+#[doc = r#" - `entityId` (String, optional): Entity Id"#]
 #[doc = r#"Verb: GET
 Path: /temporal/entities/{entityId}/attrs/
 Parameters: AddTemporalEntityAttrsParams
@@ -77,6 +81,16 @@ pub async fn add_temporal_entity_attrs_handler(
     config: &Config,
     params: &AddTemporalEntityAttrsParams,
 ) -> Result<CallToolResult, agenterra_rmcp::Error> {
+    // Log incoming MCP request details for debugging
+    tracing::info!(
+        target = "mcp_request",
+        event = "incoming_mcp_request",
+        endpoint = "add_temporal_entity_attrs",
+        method = "POST",
+        path = "/temporal/entities/{entityId}/attrs/",
+        params = ?params
+    );
+
     // Log incoming request parameters and request details as structured JSON
     info!(
         target = "handler",
@@ -94,7 +108,7 @@ pub async fn add_temporal_entity_attrs_handler(
         event = "before_api_call",
         endpoint = "add_temporal_entity_attrs"
     );
-    let request_body = None;
+    let request_body = params.data.clone();
     let resp = get_endpoint_response::<_, AddTemporalEntityAttrsResponse>(
         config,
         params,
@@ -127,7 +141,10 @@ mod tests {
     use serde_json;
     #[test]
     fn test_parameters_struct_serialization() {
-        let params = AddTemporalEntityAttrsParams { entity_id: None };
+        let params = AddTemporalEntityAttrsParams {
+            entity_id: None,
+            data: None,
+        };
         let _ = serde_json::to_string(&params).expect("Serializing test params should not fail");
     }
 }

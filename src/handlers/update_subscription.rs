@@ -44,6 +44,8 @@ impl UpdateSubscriptionParams {
     }
 }
 
+// Removed UpdateSubscriptionRequestBody struct as it's no longer needed.
+// The request body is now constructed directly as a JSON object using original names.
 #[derive(Clone, Debug, Serialize, Deserialize, JsonSchema, ToSchema)]
 pub struct UpdateSubscriptionResponse(pub serde_json::Value);
 
@@ -60,7 +62,7 @@ impl IntoContents for UpdateSubscriptionResponse {
 /// `/subscriptions/{subscriptionId}` endpoint handler
 ///
 /// Updates a specific Subscription within an NGSI-LD system
-#[doc = r#" - `subscription_id` (String, optional): Subscription Id"#]
+#[doc = r#" - `subscriptionId` (String, optional): Subscription Id"#]
 #[doc = r#"Verb: GET
 Path: /subscriptions/{subscriptionId}
 Parameters: UpdateSubscriptionParams
@@ -76,6 +78,16 @@ pub async fn update_subscription_handler(
     config: &Config,
     params: &UpdateSubscriptionParams,
 ) -> Result<CallToolResult, agenterra_rmcp::Error> {
+    // Log incoming MCP request details for debugging
+    tracing::info!(
+        target = "mcp_request",
+        event = "incoming_mcp_request",
+        endpoint = "update_subscription",
+        method = "PATCH",
+        path = "/subscriptions/{subscriptionId}",
+        params = ?params
+    );
+
     // Log incoming request parameters and request details as structured JSON
     info!(
         target = "handler",

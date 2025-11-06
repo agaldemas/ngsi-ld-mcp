@@ -1,15 +1,13 @@
 {
   "description": "Updates a specific Subscription within an NGSI-LD system",
   "operationId": "update_subscription",
-  "parameters": [
-    {
-      "description": "Subscription Id",
-      "name": "subscription_id",
-      "required": true,
-      "type": "String"
-    }
-  ],
   "path": "/subscriptions/{subscriptionId}",
+  "requestBody": {
+    "schema": {}
+  },
+  "response": {
+    "schema": {}
+  },
   "tags": [
     "Context Subscription",
     "Subscriptions"
