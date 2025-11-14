@@ -47,26 +47,28 @@ Implementations should provide descriptive error messages when these situations 
 In contrast, GET and DELETE operations always take their input @context from the JSON-LD Link Header.
  (query param)"#)]
     pub link: Option<String>,
+    // DEBUG_P_NAME: local
+    #[schemars(
+        description = r#"6.3.18 Limiting Distributed Operations. If local=true then no Context Source Registrations shall be
+considered as matching to avoid cascading distributed operations (see clause 4.3.6.4).
+ (query param)"#
+    )]
+    pub local: Option<bool>,
     // DEBUG_P_NAME: ngsild_tenant
     #[schemars(
         description = r#"6.3.14 Tenant specification. The tenant to which the NGSI-LD HTTP operation is targeted.
  (query param)"#
     )]
     pub ngsild_tenant: Option<String>,
+    // DEBUG_P_NAME: offset
+    #[schemars(
+        description = r#"it defines the offset to start used with "limit" for managing pagination
+ (query param)"#
+    )]
+    pub offset: Option<i32>,
     // DEBUG_P_NAME: options
     #[schemars(description = r#"Query parameter"#)]
     pub options: Option<Vec<String>>,
-    // DEBUG_P_NAME: via
-    #[schemars(description = r#"6.3.18 Limiting Distributed Operations
-
-If present, the listing of previously encountered Context Sources supplied is used when determining 
-matching registrations. HTTP Via Header (IETF RFC 7230).
-
-Any Context Broker implementation passing a distributed operation request onward to another Context Source 
-shall send an additional field value on the Via header field using its own unique Context Source "hostAlias" 
-(see clause 5.2.40) as the pseudonym.
- (query param)"#)]
-    pub via: Option<String>,
 }
 
 // Implement Endpoint for generic handler
@@ -86,17 +88,20 @@ impl Endpoint for QueryCsrsubscriptionParams {
         if let Some(val) = &self.link {
             params.insert("Link".to_string(), val.to_string());
         }
+        if let Some(val) = &self.local {
+            params.insert("local".to_string(), val.to_string());
+        }
         if let Some(val) = &self.ngsild_tenant {
             params.insert("NGSILD-Tenant".to_string(), val.to_string());
+        }
+        if let Some(val) = &self.offset {
+            params.insert("offset".to_string(), val.to_string());
         }
         if let Some(val) = &self.options {
             // Handle array parameters by joining values with commas
             // This creates query strings like: ?tags=tag1,tag2,tag3
             // Server must split by comma to reconstruct the array
             params.insert("options".to_string(), val.join(","));
-        }
-        if let Some(val) = &self.via {
-            params.insert("Via".to_string(), val.to_string());
         }
         params
     }
@@ -130,7 +135,7 @@ impl IntoContents for QueryCsrsubscriptionResponse {
 /// `/csourceSubscriptions` endpoint handler
 /// Retrieval of list of subscriptions to Csource registrations
 /// 5.11.5 Query Context Source Registration Subscriptions. This operation allows querying existing Context Source Registration Subscriptions.
-#[doc = r#" - `options` (Vec<String>, optional): No description - `limit` (i32, optional): 6.3.10 Pagination behaviour. It defines the limit to the number of NGSI-LD Elements that shall be retrieved at a maximum as mandated by clause 5.5.9. The value 0 is only allowed in combination with the count URI parameter. - `count` (bool, optional): 6.3.13 Counting number of results. If true, then a special HTTP header (NGSILD-Results-Count) is set in the response. Regardless of how many entities are actually returned (maybe due to the \"limit\" URI parameter), the total number of matching results (e.g. number of Entities) is returned. - `Link` (String, optional): 6.3.5 JSON-LD @context resolution In summary, from a developer's perspective, for POST, PATCH and PUT operations, if MIME type is \"application/ld+json\", then the associated @context shall be provided only as part of the request payload body. Likewise, if MIME type is \"application/json\", then the associated @context shall be provided only by using the JSON-LD Link header. No mixes are allowed, i.e. mixing options shall result in HTTP response errors. Implementations should provide descriptive error messages when these situations arise. In contrast, GET and DELETE operations always take their input @context from the JSON-LD Link Header. - `NGSILD-Tenant` (String, optional): 6.3.14 Tenant specification. The tenant to which the NGSI-LD HTTP operation is targeted. - `Via` (String, optional): 6.3.18 Limiting Distributed Operations If present, the listing of previously encountered Context Sources supplied is used when determining matching registrations. HTTP Via Header (IETF RFC 7230). Any Context Broker implementation passing a distributed operation request onward to another Context Source shall send an additional field value on the Via header field using its own unique Context Source \"hostAlias\" (see clause 5.2.40) as the pseudonym."#]
+#[doc = r#" - `options` (Vec<String>, optional): No description - `limit` (i32, optional): 6.3.10 Pagination behaviour. It defines the limit to the number of NGSI-LD Elements that shall be retrieved at a maximum as mandated by clause 5.5.9. The value 0 is only allowed in combination with the count URI parameter. - `offset` (i32, optional): it defines the offset to start used with \"limit\" for managing pagination - `count` (bool, optional): 6.3.13 Counting number of results. If true, then a special HTTP header (NGSILD-Results-Count) is set in the response. Regardless of how many entities are actually returned (maybe due to the \"limit\" URI parameter), the total number of matching results (e.g. number of Entities) is returned. - `local` (bool, optional): 6.3.18 Limiting Distributed Operations. If local=true then no Context Source Registrations shall be considered as matching to avoid cascading distributed operations (see clause 4.3.6.4). - `Link` (String, optional): 6.3.5 JSON-LD @context resolution In summary, from a developer's perspective, for POST, PATCH and PUT operations, if MIME type is \"application/ld+json\", then the associated @context shall be provided only as part of the request payload body. Likewise, if MIME type is \"application/json\", then the associated @context shall be provided only by using the JSON-LD Link header. No mixes are allowed, i.e. mixing options shall result in HTTP response errors. Implementations should provide descriptive error messages when these situations arise. In contrast, GET and DELETE operations always take their input @context from the JSON-LD Link Header. - `NGSILD-Tenant` (String, optional): 6.3.14 Tenant specification. The tenant to which the NGSI-LD HTTP operation is targeted."#]
 #[doc = r#"Verb: GET
 Path: /csourceSubscriptions
 Parameters: QueryCsrsubscriptionParams
@@ -210,9 +215,10 @@ mod tests {
             count: None,
             limit: None,
             link: None,
+            local: None,
             ngsild_tenant: None,
+            offset: None,
             options: None,
-            via: None,
         };
         let _ = serde_json::to_string(&params).expect("Serializing test params should not fail");
     }

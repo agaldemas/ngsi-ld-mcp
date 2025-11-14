@@ -18,11 +18,6 @@ use utoipa::ToSchema;
 /// Spec:
 #[derive(Clone, Debug, Default, Deserialize, Serialize, JsonSchema, ToSchema)]
 pub struct UpdateCsrParams {
-    // DEBUG_P_NAME: context_source_alias
-    #[schemars(
-        description = r#"(Schema for 'contextSourceAlias' truncated due to max depth limit of 2) (body property)"#
-    )]
-    pub context_source_alias: Option<serde_json::Value>,
     // DEBUG_P_NAME: context_source_info
     #[schemars(
         description = r#"(Schema for 'contextSourceInfo' truncated due to max depth limit of 2) (body property)"#
@@ -33,11 +28,6 @@ pub struct UpdateCsrParams {
         description = r#"(Schema for 'createdAt' truncated due to max depth limit of 2) (body property)"#
     )]
     pub created_at: Option<serde_json::Value>,
-    // DEBUG_P_NAME: dataset_id
-    #[schemars(
-        description = r#"(Schema for 'datasetId' truncated due to max depth limit of 2) (body property)"#
-    )]
-    pub dataset_id: Option<serde_json::Value>,
     // DEBUG_P_NAME: deleted_at
     #[schemars(
         description = r#"(Schema for 'deletedAt' truncated due to max depth limit of 2) (body property)"#
@@ -91,6 +81,13 @@ Implementations should provide descriptive error messages when these situations 
 In contrast, GET and DELETE operations always take their input @context from the JSON-LD Link Header.
  (query param)"#)]
     pub link: Option<String>,
+    // DEBUG_P_NAME: local
+    #[schemars(
+        description = r#"6.3.18 Limiting Distributed Operations. If local=true then no Context Source Registrations shall be
+considered as matching to avoid cascading distributed operations (see clause 4.3.6.4).
+ (query param)"#
+    )]
+    pub local: Option<bool>,
     // DEBUG_P_NAME: location
     #[schemars(
         description = r#"(Schema for 'location' truncated due to max depth limit of 2) (body property)"#
@@ -198,6 +195,9 @@ impl Endpoint for UpdateCsrParams {
         if let Some(val) = &self.link {
             params.insert("Link".to_string(), val.to_string());
         }
+        if let Some(val) = &self.local {
+            params.insert("local".to_string(), val.to_string());
+        }
         if let Some(val) = &self.ngsild_tenant {
             params.insert("NGSILD-Tenant".to_string(), val.to_string());
         } // Parameter is required, so it's not an Option
@@ -216,17 +216,11 @@ impl UpdateCsrParams {
     /// Returns a serde_json::Value::Object with original OpenAPI property names as keys.
     pub fn to_request_body_json(&self) -> Result<serde_json::Value, serde_json::Error> {
         let mut body_map = serde_json::Map::new();
-        if let Some(val) = &self.context_source_alias {
-            body_map.insert("contextSourceAlias".to_string(), serde_json::to_value(val)?);
-        }
         if let Some(val) = &self.context_source_info {
             body_map.insert("contextSourceInfo".to_string(), serde_json::to_value(val)?);
         }
         if let Some(val) = &self.created_at {
             body_map.insert("createdAt".to_string(), serde_json::to_value(val)?);
-        }
-        if let Some(val) = &self.dataset_id {
-            body_map.insert("datasetId".to_string(), serde_json::to_value(val)?);
         }
         if let Some(val) = &self.deleted_at {
             body_map.insert("deletedAt".to_string(), serde_json::to_value(val)?);
@@ -328,7 +322,7 @@ impl IntoContents for UpdateCsrResponse {
 /// `/csourceRegistrations/{registrationId}` endpoint handler
 /// Csource registration update by id
 /// 5.9.3 Update Context Source Registration. This operation allows updating a Context Source Registration in an NGSI-LD system.
-#[doc = r#" - `registrationId` (String, optional): Id (URI) of the context source registration. - `Link` (String, optional): 6.3.5 JSON-LD @context resolution In summary, from a developer's perspective, for POST, PATCH and PUT operations, if MIME type is \"application/ld+json\", then the associated @context shall be provided only as part of the request payload body. Likewise, if MIME type is \"application/json\", then the associated @context shall be provided only by using the JSON-LD Link header. No mixes are allowed, i.e. mixing options shall result in HTTP response errors. Implementations should provide descriptive error messages when these situations arise. In contrast, GET and DELETE operations always take their input @context from the JSON-LD Link Header. - `NGSILD-Tenant` (String, optional): 6.3.14 Tenant specification. The tenant to which the NGSI-LD HTTP operation is targeted."#]
+#[doc = r#" - `registrationId` (String, optional): Id (URI) of the context source registration. - `local` (bool, optional): 6.3.18 Limiting Distributed Operations. If local=true then no Context Source Registrations shall be considered as matching to avoid cascading distributed operations (see clause 4.3.6.4). - `Link` (String, optional): 6.3.5 JSON-LD @context resolution In summary, from a developer's perspective, for POST, PATCH and PUT operations, if MIME type is \"application/ld+json\", then the associated @context shall be provided only as part of the request payload body. Likewise, if MIME type is \"application/json\", then the associated @context shall be provided only by using the JSON-LD Link header. No mixes are allowed, i.e. mixing options shall result in HTTP response errors. Implementations should provide descriptive error messages when these situations arise. In contrast, GET and DELETE operations always take their input @context from the JSON-LD Link Header. - `NGSILD-Tenant` (String, optional): 6.3.14 Tenant specification. The tenant to which the NGSI-LD HTTP operation is targeted."#]
 #[doc = r#"Verb: GET
 Path: /csourceRegistrations/{registrationId}
 Parameters: UpdateCsrParams
@@ -403,10 +397,8 @@ mod tests {
     #[test]
     fn test_parameters_struct_serialization() {
         let params = UpdateCsrParams {
-            context_source_alias: None,
             context_source_info: None,
             created_at: None,
-            dataset_id: None,
             deleted_at: None,
             description: None,
             endpoint: None,
@@ -416,6 +408,7 @@ mod tests {
             last_failure: None,
             last_success: None,
             link: None,
+            local: None,
             location: None,
             management: None,
             management_interval: None,

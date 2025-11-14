@@ -29,13 +29,8 @@ pub struct MergeEntityParams {
     )]
     pub deleted_at: Option<serde_json::Value>,
     // DEBUG_P_NAME: entity_id
-    #[schemars(
-        description = r#"Id (URI) of the Entity to be retrieved, updated or deleted. (query param)"#
-    )]
+    #[schemars(description = r#"Id (URI) of the entity to be retrieved. (query param)"#)]
     pub entity_id: String,
-    // DEBUG_P_NAME: format
-    #[schemars(description = r#"Query parameter"#)]
-    pub format: Option<String>,
     // DEBUG_P_NAME: id
     #[schemars(
         description = r#"(Schema for 'id' truncated due to max depth limit of 2) (body property)"#
@@ -64,9 +59,6 @@ In contrast, GET and DELETE operations always take their input @context from the
     #[schemars(
         description = r#"6.3.18 Limiting Distributed Operations. If local=true then no Context Source Registrations shall be
 considered as matching to avoid cascading distributed operations (see clause 4.3.6.4).
-
-The parameter described in this clause limits the execution of an operation to a local Context Source 
-or Context Broker (clause 5.5.13).
  (query param)"#
     )]
     pub local: Option<bool>,
@@ -113,28 +105,14 @@ sub-Attribute is found in the payload body.
     )]
     pub r#type_b: Option<serde_json::Value>,
     // DEBUG_P_NAME: r#type_q
-    #[schemars(
-        description = r#"Selection of Entity Types as per clause 4.17. "*" is also allowed as a value and local is 
-implicitly set to true and shall not be explicitly set to false.
- (query param)"#
-    )]
+    #[schemars(description = r#"Selection of Entity Types as per clause 4.17.
+ (query param)"#)]
     pub r#type_q: Option<String>,
     // DEBUG_P_NAME: scope
     #[schemars(
         description = r#"(Schema for 'scope' truncated due to max depth limit of 2) (body property)"#
     )]
     pub scope: Option<serde_json::Value>,
-    // DEBUG_P_NAME: via
-    #[schemars(description = r#"6.3.18 Limiting Distributed Operations
-
-If present, the listing of previously encountered Context Sources supplied is used when determining 
-matching registrations. HTTP Via Header (IETF RFC 7230).
-
-Any Context Broker implementation passing a distributed operation request onward to another Context Source 
-shall send an additional field value on the Via header field using its own unique Context Source "hostAlias" 
-(see clause 5.2.40) as the pseudonym.
- (query param)"#)]
-    pub via: Option<String>,
 }
 
 // Implement Endpoint for generic handler
@@ -148,9 +126,6 @@ impl Endpoint for MergeEntityParams {
         // Parameter is required, so it's not an Option
         let val = &self.entity_id;
         params.insert("entityId".to_string(), val.to_string());
-        if let Some(val) = &self.format {
-            params.insert("format".to_string(), val.to_string());
-        }
         if let Some(val) = &self.lang {
             params.insert("lang".to_string(), val.to_string());
         }
@@ -174,9 +149,6 @@ impl Endpoint for MergeEntityParams {
         }
         if let Some(val) = &self.r#type_q {
             params.insert("type".to_string(), val.to_string());
-        }
-        if let Some(val) = &self.via {
-            params.insert("Via".to_string(), val.to_string());
         }
         params
     }
@@ -240,7 +212,7 @@ impl IntoContents for MergeEntityResponse {
 /// `/entities/{entityId}` endpoint handler
 /// Entity merge by id
 /// 5.6.17 Merge Entity. This operation allows modification of an existing NGSI-LD Entity aligning to the JSON Merge Patch processing rules defined in IETF RFC 7396 by adding new Attributes (Properties or Relationships) or modifying or deleting existing Attributes associated with an existing Entity.
-#[doc = r#" - `entityId` (String, optional): Id (URI) of the Entity to be retrieved, updated or deleted. - `options` (Vec<String>, optional): No description - `format` (String, optional): No description - `type` (String, optional): Selection of Entity Types as per clause 4.17. \"*\" is also allowed as a value and local is implicitly set to true and shall not be explicitly set to false. - `observedAt` (String, optional): When a merge operation applies to a pre-existing Attribute which previously contained an \"observedAt\" sub-attribute, the value held in this query parameter shall be used if no specific \"observedAt\" sub-Attribute is found in the payload body. - `lang` (String, optional): It is used to reduce languageMaps to a string or string array property in a single preferred language. - `local` (bool, optional): 6.3.18 Limiting Distributed Operations. If local=true then no Context Source Registrations shall be considered as matching to avoid cascading distributed operations (see clause 4.3.6.4). The parameter described in this clause limits the execution of an operation to a local Context Source or Context Broker (clause 5.5.13). - `Link` (String, optional): 6.3.5 JSON-LD @context resolution In summary, from a developer's perspective, for POST, PATCH and PUT operations, if MIME type is \"application/ld+json\", then the associated @context shall be provided only as part of the request payload body. Likewise, if MIME type is \"application/json\", then the associated @context shall be provided only by using the JSON-LD Link header. No mixes are allowed, i.e. mixing options shall result in HTTP response errors. Implementations should provide descriptive error messages when these situations arise. In contrast, GET and DELETE operations always take their input @context from the JSON-LD Link Header. - `NGSILD-Tenant` (String, optional): 6.3.14 Tenant specification. The tenant to which the NGSI-LD HTTP operation is targeted. - `Via` (String, optional): 6.3.18 Limiting Distributed Operations If present, the listing of previously encountered Context Sources supplied is used when determining matching registrations. HTTP Via Header (IETF RFC 7230). Any Context Broker implementation passing a distributed operation request onward to another Context Source shall send an additional field value on the Via header field using its own unique Context Source \"hostAlias\" (see clause 5.2.40) as the pseudonym."#]
+#[doc = r#" - `entityId` (String, optional): Id (URI) of the entity to be retrieved. - `options` (Vec<String>, optional): No description - `type` (String, optional): Selection of Entity Types as per clause 4.17. - `observedAt` (String, optional): When a merge operation applies to a pre-existing Attribute which previously contained an \"observedAt\" sub-attribute, the value held in this query parameter shall be used if no specific \"observedAt\" sub-Attribute is found in the payload body. - `lang` (String, optional): It is used to reduce languageMaps to a string or string array property in a single preferred language. - `local` (bool, optional): 6.3.18 Limiting Distributed Operations. If local=true then no Context Source Registrations shall be considered as matching to avoid cascading distributed operations (see clause 4.3.6.4). - `Link` (String, optional): 6.3.5 JSON-LD @context resolution In summary, from a developer's perspective, for POST, PATCH and PUT operations, if MIME type is \"application/ld+json\", then the associated @context shall be provided only as part of the request payload body. Likewise, if MIME type is \"application/json\", then the associated @context shall be provided only by using the JSON-LD Link header. No mixes are allowed, i.e. mixing options shall result in HTTP response errors. Implementations should provide descriptive error messages when these situations arise. In contrast, GET and DELETE operations always take their input @context from the JSON-LD Link Header. - `NGSILD-Tenant` (String, optional): 6.3.14 Tenant specification. The tenant to which the NGSI-LD HTTP operation is targeted."#]
 #[doc = r#"Verb: GET
 Path: /entities/{entityId}
 Parameters: MergeEntityParams
@@ -319,7 +291,6 @@ mod tests {
             created_at: None,
             deleted_at: None,
             entity_id: "test_value".to_string(),
-            format: None,
             id: None,
             lang: None,
             link: None,
@@ -334,7 +305,6 @@ mod tests {
             r#type_b: None,
             r#type_q: None,
             scope: None,
-            via: None,
         };
         let _ = serde_json::to_string(&params).expect("Serializing test params should not fail");
     }

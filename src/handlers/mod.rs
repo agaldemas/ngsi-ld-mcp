@@ -17,7 +17,6 @@ pub mod delete_context;
 pub mod delete_csr;
 pub mod delete_csrsubscription;
 pub mod delete_entity;
-pub mod delete_entity_map;
 pub mod delete_subscription;
 pub mod delete_temporal;
 pub mod list_contexts;
@@ -34,11 +33,9 @@ pub mod replace_entity;
 pub mod retrieve_attr_type_info;
 pub mod retrieve_attr_types;
 pub mod retrieve_context;
-pub mod retrieve_csidentity_info;
 pub mod retrieve_csr;
 pub mod retrieve_csrsubscription;
 pub mod retrieve_entity;
-pub mod retrieve_entity_map;
 pub mod retrieve_entity_type_info;
 pub mod retrieve_entity_types;
 pub mod retrieve_subscription;
@@ -50,7 +47,6 @@ pub mod update_batch;
 pub mod update_csr;
 pub mod update_csrsubscription;
 pub mod update_entity;
-pub mod update_entity_map;
 pub mod update_subscription;
 pub mod upsert_batch;
 pub mod upsert_temporal;
@@ -319,36 +315,6 @@ impl McpServer {
     ) -> Result<CallToolResult, McpError> {
         update_attrs::update_attrs_handler(&self.config, &params).await
     }
-    /// MCP API `/retrieve_entity_map` endpoint handler
-    #[tool(
-        description = r#"EntityMap Retrieval by id - 5.14.1 Retrieve EntityMap. With this operation a client can obtain a cached EntityMap which is currently stored in the broker's internal storage, or memory. - Entity Map Operations"#
-    )]
-    pub async fn retrieve_entity_map(
-        &self,
-        Parameters(params): Parameters<retrieve_entity_map::RetrieveEntityMapParams>,
-    ) -> Result<CallToolResult, McpError> {
-        retrieve_entity_map::retrieve_entity_map_handler(&self.config, &params).await
-    }
-    /// MCP API `/delete_entity_map` endpoint handler
-    #[tool(
-        description = r#"EntityMap Deletion by id - 5.14.3 Delete EntityMap. This operation allows deleting an NGSI-LD EntityMap. - Entity Map Operations"#
-    )]
-    pub async fn delete_entity_map(
-        &self,
-        Parameters(params): Parameters<delete_entity_map::DeleteEntityMapParams>,
-    ) -> Result<CallToolResult, McpError> {
-        delete_entity_map::delete_entity_map_handler(&self.config, &params).await
-    }
-    /// MCP API `/update_entity_map` endpoint handler
-    #[tool(
-        description = r#"EntityMap Update by id - 5.14.2 Update EntityMap. This operation allows performing a partial update on an NGSI-LD EntityMap. A partial update only changes the elements provided in the EntityMap, leaving the rest as they are. - Entity Map Operations"#
-    )]
-    pub async fn update_entity_map(
-        &self,
-        Parameters(params): Parameters<update_entity_map::UpdateEntityMapParams>,
-    ) -> Result<CallToolResult, McpError> {
-        update_entity_map::update_entity_map_handler(&self.config, &params).await
-    }
     /// MCP API `/create_batch` endpoint handler
     #[tool(
         description = r#"Batch Entity Creation - 5.6.7 Batch Entity Creation. This operation allows creating a batch of NGSI-LD Entities. - Context Information Provision"#
@@ -408,16 +374,6 @@ impl McpServer {
         Parameters(params): Parameters<upsert_batch::UpsertBatchParams>,
     ) -> Result<CallToolResult, McpError> {
         upsert_batch::upsert_batch_handler(&self.config, &params).await
-    }
-    /// MCP API `/retrieve_csidentity_info` endpoint handler
-    #[tool(
-        description = r#"Context Source Identity Retrieval - 5.15.1 Retrieve Context Source Identity Information. With this operation, a client can obtain Context Source identity information which uniquely defines the Context Source itself. In the multi-tenancy use case (see clause 4.14), a client can obtain identify information about a specific Tenant within a Context Source. - Context Source Identity Information Operations"#
-    )]
-    pub async fn retrieve_csidentity_info(
-        &self,
-        Parameters(params): Parameters<retrieve_csidentity_info::RetrieveCsidentityInfoParams>,
-    ) -> Result<CallToolResult, McpError> {
-        retrieve_csidentity_info::retrieve_csidentity_info_handler(&self.config, &params).await
     }
     /// MCP API `/list_contexts` endpoint handler
     #[tool(
@@ -967,45 +923,6 @@ impl ServerHandler for McpServer {
             },
             Annotated {
                 raw: RawResource {
-                    uri: format!("/schema/{}", "retrieve_entity_map"),
-                    name: "retrieve_entity_map".to_string(),
-                    description: Some(
-                        "JSON schema for the /retrieve_entity_map endpoint (fields, types, docs, envelope)"
-                            .to_string(),
-                    ),
-                    mime_type: Some("application/json".to_string()),
-                    size: None,
-                },
-                annotations: Default::default(),
-            },
-            Annotated {
-                raw: RawResource {
-                    uri: format!("/schema/{}", "delete_entity_map"),
-                    name: "delete_entity_map".to_string(),
-                    description: Some(
-                        "JSON schema for the /delete_entity_map endpoint (fields, types, docs, envelope)"
-                            .to_string(),
-                    ),
-                    mime_type: Some("application/json".to_string()),
-                    size: None,
-                },
-                annotations: Default::default(),
-            },
-            Annotated {
-                raw: RawResource {
-                    uri: format!("/schema/{}", "update_entity_map"),
-                    name: "update_entity_map".to_string(),
-                    description: Some(
-                        "JSON schema for the /update_entity_map endpoint (fields, types, docs, envelope)"
-                            .to_string(),
-                    ),
-                    mime_type: Some("application/json".to_string()),
-                    size: None,
-                },
-                annotations: Default::default(),
-            },
-            Annotated {
-                raw: RawResource {
                     uri: format!("/schema/{}", "create_batch"),
                     name: "create_batch".to_string(),
                     description: Some(
@@ -1075,19 +992,6 @@ impl ServerHandler for McpServer {
                     name: "upsert_batch".to_string(),
                     description: Some(
                         "JSON schema for the /upsert_batch endpoint (fields, types, docs, envelope)"
-                            .to_string(),
-                    ),
-                    mime_type: Some("application/json".to_string()),
-                    size: None,
-                },
-                annotations: Default::default(),
-            },
-            Annotated {
-                raw: RawResource {
-                    uri: format!("/schema/{}", "retrieve_csidentity_info"),
-                    name: "retrieve_csidentity_info".to_string(),
-                    description: Some(
-                        "JSON schema for the /retrieve_csidentity_info endpoint (fields, types, docs, envelope)"
                             .to_string(),
                     ),
                     mime_type: Some("application/json".to_string()),
@@ -1407,18 +1311,12 @@ impl ServerHandler for McpServer {
                 "replace_attrs" => include_str!("../../schemas/replace_attrs.json"),
                 "delete_attrs" => include_str!("../../schemas/delete_attrs.json"),
                 "update_attrs" => include_str!("../../schemas/update_attrs.json"),
-                "retrieve_entity_map" => include_str!("../../schemas/retrieve_entity_map.json"),
-                "delete_entity_map" => include_str!("../../schemas/delete_entity_map.json"),
-                "update_entity_map" => include_str!("../../schemas/update_entity_map.json"),
                 "create_batch" => include_str!("../../schemas/create_batch.json"),
                 "delete_batch" => include_str!("../../schemas/delete_batch.json"),
                 "merge_batch" => include_str!("../../schemas/merge_batch.json"),
                 "query_batch" => include_str!("../../schemas/query_batch.json"),
                 "update_batch" => include_str!("../../schemas/update_batch.json"),
                 "upsert_batch" => include_str!("../../schemas/upsert_batch.json"),
-                "retrieve_csidentity_info" => {
-                    include_str!("../../schemas/retrieve_csidentity_info.json")
-                }
                 "list_contexts" => include_str!("../../schemas/list_contexts.json"),
                 "create_context" => include_str!("../../schemas/create_context.json"),
                 "retrieve_context" => include_str!("../../schemas/retrieve_context.json"),

@@ -43,9 +43,6 @@ In contrast, GET and DELETE operations always take their input @context from the
     #[schemars(
         description = r#"6.3.18 Limiting Distributed Operations. If local=true then no Context Source Registrations shall be
 considered as matching to avoid cascading distributed operations (see clause 4.3.6.4).
-
-The parameter described in this clause limits the execution of an operation to a local Context Source 
-or Context Broker (clause 5.5.13).
  (query param)"#
     )]
     pub local: Option<bool>,
@@ -55,17 +52,6 @@ or Context Broker (clause 5.5.13).
  (query param)"#
     )]
     pub ngsild_tenant: Option<String>,
-    // DEBUG_P_NAME: via
-    #[schemars(description = r#"6.3.18 Limiting Distributed Operations
-
-If present, the listing of previously encountered Context Sources supplied is used when determining 
-matching registrations. HTTP Via Header (IETF RFC 7230).
-
-Any Context Broker implementation passing a distributed operation request onward to another Context Source 
-shall send an additional field value on the Via header field using its own unique Context Source "hostAlias" 
-(see clause 5.2.40) as the pseudonym.
- (query param)"#)]
-    pub via: Option<String>,
 }
 
 // Implement Endpoint for generic handler
@@ -87,9 +73,6 @@ impl Endpoint for RetrieveAttrTypeInfoParams {
         }
         if let Some(val) = &self.ngsild_tenant {
             params.insert("NGSILD-Tenant".to_string(), val.to_string());
-        }
-        if let Some(val) = &self.via {
-            params.insert("Via".to_string(), val.to_string());
         }
         params
     }
@@ -123,7 +106,7 @@ impl IntoContents for RetrieveAttrTypeInfoResponse {
 /// `/attributes/{attrId}` endpoint handler
 /// Details about available attribute
 /// 5.7.10 Retrieve Available Attribute Information. This operation allows retrieving detailed attribute information about a specified NGSI-LD attribute that belongs to entity instances existing within the NGSI-LD system. The detailed representation includes the attribute name (as short name if available in the provided @context) and the type names for which entity instances exist that have the respective attribute, a count of available attribute instances and a list of types the attribute can have (e.g. Property, Relationship or GeoProperty).
-#[doc = r#" - `attrId` (String, optional): Name of the attribute for which detailed information is to be retrieved. The Fully Qualified Name (FQN) as well as the short name can be used, given that the latter is part of the JSON-LD @context provided. - `local` (bool, optional): 6.3.18 Limiting Distributed Operations. If local=true then no Context Source Registrations shall be considered as matching to avoid cascading distributed operations (see clause 4.3.6.4). The parameter described in this clause limits the execution of an operation to a local Context Source or Context Broker (clause 5.5.13). - `Link` (String, optional): 6.3.5 JSON-LD @context resolution In summary, from a developer's perspective, for POST, PATCH and PUT operations, if MIME type is \"application/ld+json\", then the associated @context shall be provided only as part of the request payload body. Likewise, if MIME type is \"application/json\", then the associated @context shall be provided only by using the JSON-LD Link header. No mixes are allowed, i.e. mixing options shall result in HTTP response errors. Implementations should provide descriptive error messages when these situations arise. In contrast, GET and DELETE operations always take their input @context from the JSON-LD Link Header. - `NGSILD-Tenant` (String, optional): 6.3.14 Tenant specification. The tenant to which the NGSI-LD HTTP operation is targeted. - `Via` (String, optional): 6.3.18 Limiting Distributed Operations If present, the listing of previously encountered Context Sources supplied is used when determining matching registrations. HTTP Via Header (IETF RFC 7230). Any Context Broker implementation passing a distributed operation request onward to another Context Source shall send an additional field value on the Via header field using its own unique Context Source \"hostAlias\" (see clause 5.2.40) as the pseudonym."#]
+#[doc = r#" - `attrId` (String, optional): Name of the attribute for which detailed information is to be retrieved. The Fully Qualified Name (FQN) as well as the short name can be used, given that the latter is part of the JSON-LD @context provided. - `local` (bool, optional): 6.3.18 Limiting Distributed Operations. If local=true then no Context Source Registrations shall be considered as matching to avoid cascading distributed operations (see clause 4.3.6.4). - `Link` (String, optional): 6.3.5 JSON-LD @context resolution In summary, from a developer's perspective, for POST, PATCH and PUT operations, if MIME type is \"application/ld+json\", then the associated @context shall be provided only as part of the request payload body. Likewise, if MIME type is \"application/json\", then the associated @context shall be provided only by using the JSON-LD Link header. No mixes are allowed, i.e. mixing options shall result in HTTP response errors. Implementations should provide descriptive error messages when these situations arise. In contrast, GET and DELETE operations always take their input @context from the JSON-LD Link Header. - `NGSILD-Tenant` (String, optional): 6.3.14 Tenant specification. The tenant to which the NGSI-LD HTTP operation is targeted."#]
 #[doc = r#"Verb: GET
 Path: /attributes/{attrId}
 Parameters: RetrieveAttrTypeInfoParams
@@ -204,7 +187,6 @@ mod tests {
             link: None,
             local: None,
             ngsild_tenant: None,
-            via: None,
         };
         let _ = serde_json::to_string(&params).expect("Serializing test params should not fail");
     }

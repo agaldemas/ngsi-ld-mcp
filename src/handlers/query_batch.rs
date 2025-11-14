@@ -20,14 +20,9 @@ use utoipa::ToSchema;
 pub struct QueryBatchParams {
     // DEBUG_P_NAME: attrs
     #[schemars(
-        description = r#"List of Attributes that shall be matched by Entities in order to be retrieved. If not present all Attributes will be retrieved. A synonym for a combination of the pick and q parameter. DEPRECATED. (body property)"#
+        description = r#"List of Attributes that shall be matched by Entities in order to be retrieved. If not present all Attributes will be retrieved. (body property)"#
     )]
     pub attrs: Option<Vec<String>>,
-    // DEBUG_P_NAME: contained_by
-    #[schemars(
-        description = r#"List of entity ids which have previously been encountered whilst retrieving the Entity Graph. Only applicable if joinLevel is present. Only applicable for the \"Query Entities\" operation (clause 5.7.2). (body property)"#
-    )]
-    pub contained_by: Option<Vec<String>>,
     // DEBUG_P_NAME: count
     #[schemars(
         description = r#"6.3.13 Counting number of results. If true, then a special HTTP header (NGSILD-Results-Count) is set in
@@ -41,21 +36,11 @@ the total number of matching results (e.g. number of Entities) is returned.
         description = r#"Context source filter that shall be matched by Context Source Registrations describing Context Sources to be used for retrieving Entities. (body property)"#
     )]
     pub csf: Option<String>,
-    // DEBUG_P_NAME: dataset_id
-    #[schemars(
-        description = r#"Specifies the datasetIds of the Attribute instances to be selected for each matched Attribute as per clause 4.5.5. Valid URIs, \"@none\" for including the default Attribute instances. (body property)"#
-    )]
-    pub dataset_id: Option<Vec<String>>,
     // DEBUG_P_NAME: entities
     #[schemars(
         description = r#"Entity ids, id pattern and Entity types that shall be matched by Entities in order to be retrieved. (body property)"#
     )]
     pub entities: Option<Vec<serde_json::Value>>,
-    // DEBUG_P_NAME: entity_map
-    #[schemars(
-        description = r#"If true, the location of the EntityMap used in the operation is returned in the response. Only applicable for the \"Query Entities\" operation (clause 5.7.2). (body property)"#
-    )]
-    pub entity_map: Option<bool>,
     // DEBUG_P_NAME: geo_q
     #[schemars(
         description = r#"5.2.13 This datatype represents a geoquery used for Subscriptions. (body property)"#
@@ -91,9 +76,6 @@ In contrast, GET and DELETE operations always take their input @context from the
     #[schemars(
         description = r#"6.3.18 Limiting Distributed Operations. If local=true then no Context Source Registrations shall be
 considered as matching to avoid cascading distributed operations (see clause 4.3.6.4).
-
-The parameter described in this clause limits the execution of an operation to a local Context Source 
-or Context Broker (clause 5.5.13).
  (query param)"#
     )]
     pub local: Option<bool>,
@@ -103,19 +85,15 @@ or Context Broker (clause 5.5.13).
  (query param)"#
     )]
     pub ngsild_tenant: Option<String>,
-    // DEBUG_P_NAME: omit
+    // DEBUG_P_NAME: offset
     #[schemars(
-        description = r#"When defined, the specified Entity members are removed from each Entity within the payload. Entity member (\"id\", \"type\", \"scope\" or a projected Attribute name) as a valid attribute projection language string as per clause 4.21). (body property)"#
+        description = r#"it defines the offset to start used with "limit" for managing pagination
+ (query param)"#
     )]
-    pub omit: Option<Vec<String>>,
+    pub offset: Option<i32>,
     // DEBUG_P_NAME: options
     #[schemars(description = r#"Query parameter"#)]
     pub options: Option<Vec<String>>,
-    // DEBUG_P_NAME: pick
-    #[schemars(
-        description = r#"When defined, every Entity within payload body is reduced down to only contain the specified Entity members. Entity member (\"id\", \"type\", \"scope\" or a projected Attribute name) as a valid attribute projection language string as per clause 4.21). (body property)"#
-    )]
-    pub pick: Option<Vec<String>>,
     // DEBUG_P_NAME: q
     #[schemars(
         description = r#"Query that shall be matched by Entities in order to be retrieved. (body property)"#
@@ -127,17 +105,6 @@ or Context Broker (clause 5.5.13).
     // DEBUG_P_NAME: scope_q
     #[schemars(description = r#"Scope query. (body property)"#)]
     pub scope_q: Option<String>,
-    // DEBUG_P_NAME: via
-    #[schemars(description = r#"6.3.18 Limiting Distributed Operations
-
-If present, the listing of previously encountered Context Sources supplied is used when determining 
-matching registrations. HTTP Via Header (IETF RFC 7230).
-
-Any Context Broker implementation passing a distributed operation request onward to another Context Source 
-shall send an additional field value on the Via header field using its own unique Context Source "hostAlias" 
-(see clause 5.2.40) as the pseudonym.
- (query param)"#)]
-    pub via: Option<String>,
 }
 
 // Implement Endpoint for generic handler
@@ -163,14 +130,14 @@ impl Endpoint for QueryBatchParams {
         if let Some(val) = &self.ngsild_tenant {
             params.insert("NGSILD-Tenant".to_string(), val.to_string());
         }
+        if let Some(val) = &self.offset {
+            params.insert("offset".to_string(), val.to_string());
+        }
         if let Some(val) = &self.options {
             // Handle array parameters by joining values with commas
             // This creates query strings like: ?tags=tag1,tag2,tag3
             // Server must split by comma to reconstruct the array
             params.insert("options".to_string(), val.join(","));
-        }
-        if let Some(val) = &self.via {
-            params.insert("Via".to_string(), val.to_string());
         }
         params
     }
@@ -188,32 +155,17 @@ impl QueryBatchParams {
         if let Some(val) = &self.attrs {
             body_map.insert("attrs".to_string(), serde_json::to_value(val)?);
         }
-        if let Some(val) = &self.contained_by {
-            body_map.insert("containedBy".to_string(), serde_json::to_value(val)?);
-        }
         if let Some(val) = &self.csf {
             body_map.insert("csf".to_string(), serde_json::to_value(val)?);
         }
-        if let Some(val) = &self.dataset_id {
-            body_map.insert("datasetId".to_string(), serde_json::to_value(val)?);
-        }
         if let Some(val) = &self.entities {
             body_map.insert("entities".to_string(), serde_json::to_value(val)?);
-        }
-        if let Some(val) = &self.entity_map {
-            body_map.insert("entityMap".to_string(), serde_json::to_value(val)?);
         }
         if let Some(val) = &self.geo_q {
             body_map.insert("geoQ".to_string(), serde_json::to_value(val)?);
         }
         if let Some(val) = &self.lang {
             body_map.insert("lang".to_string(), serde_json::to_value(val)?);
-        }
-        if let Some(val) = &self.omit {
-            body_map.insert("omit".to_string(), serde_json::to_value(val)?);
-        }
-        if let Some(val) = &self.pick {
-            body_map.insert("pick".to_string(), serde_json::to_value(val)?);
         }
         if let Some(val) = &self.q {
             body_map.insert("q".to_string(), serde_json::to_value(val)?);
@@ -246,7 +198,7 @@ impl IntoContents for QueryBatchResponse {
 /// `/entityOperations/query` endpoint handler
 /// Query entities based on POST
 /// 5.7.2 Query Entity (batch entity queries only). This operation allows querying an NGSI-LD system.
-#[doc = r#" - `count` (bool, optional): 6.3.13 Counting number of results. If true, then a special HTTP header (NGSILD-Results-Count) is set in the response. Regardless of how many entities are actually returned (maybe due to the \"limit\" URI parameter), the total number of matching results (e.g. number of Entities) is returned. - `limit` (i32, optional): 6.3.10 Pagination behaviour. It defines the limit to the number of NGSI-LD Elements that shall be retrieved at a maximum as mandated by clause 5.5.9. The value 0 is only allowed in combination with the count URI parameter. - `local` (bool, optional): 6.3.18 Limiting Distributed Operations. If local=true then no Context Source Registrations shall be considered as matching to avoid cascading distributed operations (see clause 4.3.6.4). The parameter described in this clause limits the execution of an operation to a local Context Source or Context Broker (clause 5.5.13). - `options` (Vec<String>, optional): No description - `Link` (String, optional): 6.3.5 JSON-LD @context resolution In summary, from a developer's perspective, for POST, PATCH and PUT operations, if MIME type is \"application/ld+json\", then the associated @context shall be provided only as part of the request payload body. Likewise, if MIME type is \"application/json\", then the associated @context shall be provided only by using the JSON-LD Link header. No mixes are allowed, i.e. mixing options shall result in HTTP response errors. Implementations should provide descriptive error messages when these situations arise. In contrast, GET and DELETE operations always take their input @context from the JSON-LD Link Header. - `NGSILD-Tenant` (String, optional): 6.3.14 Tenant specification. The tenant to which the NGSI-LD HTTP operation is targeted. - `Via` (String, optional): 6.3.18 Limiting Distributed Operations If present, the listing of previously encountered Context Sources supplied is used when determining matching registrations. HTTP Via Header (IETF RFC 7230). Any Context Broker implementation passing a distributed operation request onward to another Context Source shall send an additional field value on the Via header field using its own unique Context Source \"hostAlias\" (see clause 5.2.40) as the pseudonym."#]
+#[doc = r#" - `count` (bool, optional): 6.3.13 Counting number of results. If true, then a special HTTP header (NGSILD-Results-Count) is set in the response. Regardless of how many entities are actually returned (maybe due to the \"limit\" URI parameter), the total number of matching results (e.g. number of Entities) is returned. - `limit` (i32, optional): 6.3.10 Pagination behaviour. It defines the limit to the number of NGSI-LD Elements that shall be retrieved at a maximum as mandated by clause 5.5.9. The value 0 is only allowed in combination with the count URI parameter. - `offset` (i32, optional): it defines the offset to start used with \"limit\" for managing pagination - `local` (bool, optional): 6.3.18 Limiting Distributed Operations. If local=true then no Context Source Registrations shall be considered as matching to avoid cascading distributed operations (see clause 4.3.6.4). - `options` (Vec<String>, optional): No description - `Link` (String, optional): 6.3.5 JSON-LD @context resolution In summary, from a developer's perspective, for POST, PATCH and PUT operations, if MIME type is \"application/ld+json\", then the associated @context shall be provided only as part of the request payload body. Likewise, if MIME type is \"application/json\", then the associated @context shall be provided only by using the JSON-LD Link header. No mixes are allowed, i.e. mixing options shall result in HTTP response errors. Implementations should provide descriptive error messages when these situations arise. In contrast, GET and DELETE operations always take their input @context from the JSON-LD Link Header. - `NGSILD-Tenant` (String, optional): 6.3.14 Tenant specification. The tenant to which the NGSI-LD HTTP operation is targeted."#]
 #[doc = r#"Verb: GET
 Path: /entityOperations/query
 Parameters: QueryBatchParams
@@ -322,25 +274,20 @@ mod tests {
     fn test_parameters_struct_serialization() {
         let params = QueryBatchParams {
             attrs: None,
-            contained_by: None,
             count: None,
             csf: None,
-            dataset_id: None,
             entities: None,
-            entity_map: None,
             geo_q: None,
             lang: None,
             limit: None,
             link: None,
             local: None,
             ngsild_tenant: None,
-            omit: None,
+            offset: None,
             options: None,
-            pick: None,
             q: None,
             r#type: None,
             scope_q: None,
-            via: None,
         };
         let _ = serde_json::to_string(&params).expect("Serializing test params should not fail");
     }

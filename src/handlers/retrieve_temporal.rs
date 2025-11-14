@@ -42,19 +42,9 @@ Only applicable if aggregatedValues is present in the options parameter.
         description = r#"List of Attributes to be matched by the Entity and included in the response. If the Entity does not
 have any of the Attributes in attrs, then a 404 Not Found shall be retrieved. If attrs is not
 specified, no matching is performed and all Attributes related to the Entity shall be retrieved.
-
-A synonym for a combination of the pick and q parameters. DEPRECATED.
-Each String is an Attribute (Property or Relationship) name.
  (query param)"#
     )]
     pub attrs: Option<Vec<String>>,
-    // DEBUG_P_NAME: dataset_id
-    #[schemars(
-        description = r#"Specifies the datasetIds of the Attribute instances to be selected for each matched Attribute as per clause 4.5.5, 
-or the datasetId of the dataset to be deleted.
- (query param)"#
-    )]
-    pub dataset_id: Option<String>,
     // DEBUG_P_NAME: end_time_at
     #[schemars(
         description = r#"It shall be a DateTime. Cardinality shall be 1 if timerel is equal to "between".
@@ -63,13 +53,8 @@ String representing the endTimeAt parameter as defined by clause 4.11.
     )]
     pub end_time_at: Option<String>,
     // DEBUG_P_NAME: entity_id
-    #[schemars(
-        description = r#"Id (URI) of the Entity to be retrieved, updated or deleted. (query param)"#
-    )]
+    #[schemars(description = r#"Id (URI) of the entity to be retrieved. (query param)"#)]
     pub entity_id: String,
-    // DEBUG_P_NAME: format
-    #[schemars(description = r#"Query parameter"#)]
-    pub format: Option<String>,
     // DEBUG_P_NAME: lang
     #[schemars(
         description = r#"It is used to reduce languageMaps to a string or string array property in a single preferred language.
@@ -99,9 +84,6 @@ In contrast, GET and DELETE operations always take their input @context from the
     #[schemars(
         description = r#"6.3.18 Limiting Distributed Operations. If local=true then no Context Source Registrations shall be
 considered as matching to avoid cascading distributed operations (see clause 4.3.6.4).
-
-The parameter described in this clause limits the execution of an operation to a local Context Source 
-or Context Broker (clause 5.5.13).
  (query param)"#
     )]
     pub local: Option<bool>,
@@ -111,27 +93,12 @@ or Context Broker (clause 5.5.13).
  (query param)"#
     )]
     pub ngsild_tenant: Option<String>,
-    // DEBUG_P_NAME: omit
-    #[schemars(
-        description = r#"Each String is an Entity member ("id", "type", "scope" or a projected Attribute name). 
-When defined, the listed Entity members are removed from each Entity within the payload.
- (query param)"#
-    )]
-    pub omit: Option<Vec<String>>,
     // DEBUG_P_NAME: options_q
     #[schemars(description = r#"Query parameter"#)]
     pub options_q: Option<Vec<String>>,
     // DEBUG_P_NAME: options_q_1
     #[schemars(description = r#"Query parameter"#)]
     pub options_q_1: Option<Vec<String>>,
-    // DEBUG_P_NAME: pick
-    #[schemars(
-        description = r#"Each String is an Entity member ("id", "type", "scope" or a projected Attribute name).
-When defined, every Entity within the payload body is reduced down to only contain 
-the listed Entity members.
- (query param)"#
-    )]
-    pub pick: Option<Vec<String>>,
     // DEBUG_P_NAME: time_at
     #[schemars(
         description = r#"It shall be a DateTime. Cardinality shall be 1 if timerel is present.
@@ -150,17 +117,6 @@ If not specified, the default is "observedAt". (See clause 4.8)
     #[schemars(description = r#"Allowed values: "before", "after", "between"
  (query param)"#)]
     pub timerel: Option<String>,
-    // DEBUG_P_NAME: via
-    #[schemars(description = r#"6.3.18 Limiting Distributed Operations
-
-If present, the listing of previously encountered Context Sources supplied is used when determining 
-matching registrations. HTTP Via Header (IETF RFC 7230).
-
-Any Context Broker implementation passing a distributed operation request onward to another Context Source 
-shall send an additional field value on the Via header field using its own unique Context Source "hostAlias" 
-(see clause 5.2.40) as the pseudonym.
- (query param)"#)]
-    pub via: Option<String>,
 }
 
 // Implement Endpoint for generic handler
@@ -183,17 +139,11 @@ impl Endpoint for RetrieveTemporalParams {
             // Server must split by comma to reconstruct the array
             params.insert("attrs".to_string(), val.join(","));
         }
-        if let Some(val) = &self.dataset_id {
-            params.insert("datasetId".to_string(), val.to_string());
-        }
         if let Some(val) = &self.end_time_at {
             params.insert("endTimeAt".to_string(), val.to_string());
         } // Parameter is required, so it's not an Option
         let val = &self.entity_id;
         params.insert("entityId".to_string(), val.to_string());
-        if let Some(val) = &self.format {
-            params.insert("format".to_string(), val.to_string());
-        }
         if let Some(val) = &self.lang {
             params.insert("lang".to_string(), val.to_string());
         }
@@ -209,12 +159,6 @@ impl Endpoint for RetrieveTemporalParams {
         if let Some(val) = &self.ngsild_tenant {
             params.insert("NGSILD-Tenant".to_string(), val.to_string());
         }
-        if let Some(val) = &self.omit {
-            // Handle array parameters by joining values with commas
-            // This creates query strings like: ?tags=tag1,tag2,tag3
-            // Server must split by comma to reconstruct the array
-            params.insert("omit".to_string(), val.join(","));
-        }
         if let Some(val) = &self.options_q {
             // Handle array parameters by joining values with commas
             // This creates query strings like: ?tags=tag1,tag2,tag3
@@ -227,12 +171,6 @@ impl Endpoint for RetrieveTemporalParams {
             // Server must split by comma to reconstruct the array
             params.insert("options".to_string(), val.join(","));
         }
-        if let Some(val) = &self.pick {
-            // Handle array parameters by joining values with commas
-            // This creates query strings like: ?tags=tag1,tag2,tag3
-            // Server must split by comma to reconstruct the array
-            params.insert("pick".to_string(), val.join(","));
-        }
         if let Some(val) = &self.time_at {
             params.insert("timeAt".to_string(), val.to_string());
         }
@@ -241,9 +179,6 @@ impl Endpoint for RetrieveTemporalParams {
         }
         if let Some(val) = &self.timerel {
             params.insert("timerel".to_string(), val.to_string());
-        }
-        if let Some(val) = &self.via {
-            params.insert("Via".to_string(), val.to_string());
         }
         params
     }
@@ -274,7 +209,7 @@ impl IntoContents for RetrieveTemporalResponse {
 /// `/temporal/entities/{entityId}` endpoint handler
 /// Temporal Representation of Entity retrieval by id
 /// 5.7.3 Retrieve Temporal Evolution of an Entity. This operation allows retrieving the temporal evolution of an NGSI-LD Entity.
-#[doc = r#" - `entityId` (String, optional): Id (URI) of the Entity to be retrieved, updated or deleted. - `attrs` (Vec<String>, optional): List of Attributes to be matched by the Entity and included in the response. If the Entity does not have any of the Attributes in attrs, then a 404 Not Found shall be retrieved. If attrs is not specified, no matching is performed and all Attributes related to the Entity shall be retrieved. A synonym for a combination of the pick and q parameters. DEPRECATED. Each String is an Attribute (Property or Relationship) name. - `pick` (Vec<String>, optional): Each String is an Entity member (\"id\", \"type\", \"scope\" or a projected Attribute name). When defined, every Entity within the payload body is reduced down to only contain the listed Entity members. - `omit` (Vec<String>, optional): Each String is an Entity member (\"id\", \"type\", \"scope\" or a projected Attribute name). When defined, the listed Entity members are removed from each Entity within the payload. - `timeproperty` (String, optional): Allowed values: \"observedAt\", \"createdAt\", \"modifiedAt\" and \"deletedAt\". If not specified, the default is \"observedAt\". (See clause 4.8) - `timerel` (String, optional): Allowed values: \"before\", \"after\", \"between\" - `timeAt` (String, optional): It shall be a DateTime. Cardinality shall be 1 if timerel is present. String representing the timeAt parameter as defined by clause 4.11. - `endTimeAt` (String, optional): It shall be a DateTime. Cardinality shall be 1 if timerel is equal to \"between\". String representing the endTimeAt parameter as defined by clause 4.11. - `lastN` (i32, optional): Only the last n instances, per Attribute, per Entity (under the specified time interval) shall be retrieved. - `lang` (String, optional): It is used to reduce languageMaps to a string or string array property in a single preferred language. - `aggrMethods` (String, optional): 4.5.19.1 Aggregated Temporal Representation of an Entity. Comma separated list of aggregation methods. Only applicable if aggregatedValues is present in the options parameter. - `aggrPeriodDuration` (String, optional): If not specified, it defaults to a duration of 0 seconds and is interpreted as a duration spanning the whole time range specified by the temporal query. Only applicable if aggregatedValues is present in the options parameter. - `datasetId` (String, optional): Specifies the datasetIds of the Attribute instances to be selected for each matched Attribute as per clause 4.5.5, or the datasetId of the dataset to be deleted. - `options` (Vec<String>, optional): No description - `format` (String, optional): No description - `options` (Vec<String>, optional): No description - `local` (bool, optional): 6.3.18 Limiting Distributed Operations. If local=true then no Context Source Registrations shall be considered as matching to avoid cascading distributed operations (see clause 4.3.6.4). The parameter described in this clause limits the execution of an operation to a local Context Source or Context Broker (clause 5.5.13). - `Link` (String, optional): 6.3.5 JSON-LD @context resolution In summary, from a developer's perspective, for POST, PATCH and PUT operations, if MIME type is \"application/ld+json\", then the associated @context shall be provided only as part of the request payload body. Likewise, if MIME type is \"application/json\", then the associated @context shall be provided only by using the JSON-LD Link header. No mixes are allowed, i.e. mixing options shall result in HTTP response errors. Implementations should provide descriptive error messages when these situations arise. In contrast, GET and DELETE operations always take their input @context from the JSON-LD Link Header. - `NGSILD-Tenant` (String, optional): 6.3.14 Tenant specification. The tenant to which the NGSI-LD HTTP operation is targeted. - `Via` (String, optional): 6.3.18 Limiting Distributed Operations If present, the listing of previously encountered Context Sources supplied is used when determining matching registrations. HTTP Via Header (IETF RFC 7230). Any Context Broker implementation passing a distributed operation request onward to another Context Source shall send an additional field value on the Via header field using its own unique Context Source \"hostAlias\" (see clause 5.2.40) as the pseudonym."#]
+#[doc = r#" - `entityId` (String, optional): Id (URI) of the entity to be retrieved. - `attrs` (Vec<String>, optional): List of Attributes to be matched by the Entity and included in the response. If the Entity does not have any of the Attributes in attrs, then a 404 Not Found shall be retrieved. If attrs is not specified, no matching is performed and all Attributes related to the Entity shall be retrieved. - `timeproperty` (String, optional): Allowed values: \"observedAt\", \"createdAt\", \"modifiedAt\" and \"deletedAt\". If not specified, the default is \"observedAt\". (See clause 4.8) - `timerel` (String, optional): Allowed values: \"before\", \"after\", \"between\" - `timeAt` (String, optional): It shall be a DateTime. Cardinality shall be 1 if timerel is present. String representing the timeAt parameter as defined by clause 4.11. - `endTimeAt` (String, optional): It shall be a DateTime. Cardinality shall be 1 if timerel is equal to \"between\". String representing the endTimeAt parameter as defined by clause 4.11. - `lastN` (i32, optional): Only the last n instances, per Attribute, per Entity (under the specified time interval) shall be retrieved. - `lang` (String, optional): It is used to reduce languageMaps to a string or string array property in a single preferred language. - `aggrMethods` (String, optional): 4.5.19.1 Aggregated Temporal Representation of an Entity. Comma separated list of aggregation methods. Only applicable if aggregatedValues is present in the options parameter. - `aggrPeriodDuration` (String, optional): If not specified, it defaults to a duration of 0 seconds and is interpreted as a duration spanning the whole time range specified by the temporal query. Only applicable if aggregatedValues is present in the options parameter. - `options` (Vec<String>, optional): No description - `options` (Vec<String>, optional): No description - `local` (bool, optional): 6.3.18 Limiting Distributed Operations. If local=true then no Context Source Registrations shall be considered as matching to avoid cascading distributed operations (see clause 4.3.6.4). - `Link` (String, optional): 6.3.5 JSON-LD @context resolution In summary, from a developer's perspective, for POST, PATCH and PUT operations, if MIME type is \"application/ld+json\", then the associated @context shall be provided only as part of the request payload body. Likewise, if MIME type is \"application/json\", then the associated @context shall be provided only by using the JSON-LD Link header. No mixes are allowed, i.e. mixing options shall result in HTTP response errors. Implementations should provide descriptive error messages when these situations arise. In contrast, GET and DELETE operations always take their input @context from the JSON-LD Link Header. - `NGSILD-Tenant` (String, optional): 6.3.14 Tenant specification. The tenant to which the NGSI-LD HTTP operation is targeted."#]
 #[doc = r#"Verb: GET
 Path: /temporal/entities/{entityId}
 Parameters: RetrieveTemporalParams
@@ -350,23 +285,18 @@ mod tests {
             aggr_methods: None,
             aggr_period_duration: None,
             attrs: None,
-            dataset_id: None,
             end_time_at: None,
             entity_id: "test_value".to_string(),
-            format: None,
             lang: None,
             last_n: None,
             link: None,
             local: None,
             ngsild_tenant: None,
-            omit: None,
             options_q: None,
             options_q_1: None,
-            pick: None,
             time_at: None,
             timeproperty: None,
             timerel: None,
-            via: None,
         };
         let _ = serde_json::to_string(&params).expect("Serializing test params should not fail");
     }

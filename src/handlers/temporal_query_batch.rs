@@ -20,34 +20,19 @@ use utoipa::ToSchema;
 pub struct TemporalQueryBatchParams {
     // DEBUG_P_NAME: attrs
     #[schemars(
-        description = r#"List of Attributes that shall be matched by Entities in order to be retrieved. If not present all Attributes will be retrieved. A synonym for a combination of the pick and q parameter. DEPRECATED. (body property)"#
+        description = r#"List of Attributes that shall be matched by Entities in order to be retrieved. If not present all Attributes will be retrieved. (body property)"#
     )]
     pub attrs: Option<Vec<String>>,
-    // DEBUG_P_NAME: contained_by
-    #[schemars(
-        description = r#"List of entity ids which have previously been encountered whilst retrieving the Entity Graph. Only applicable if joinLevel is present. Only applicable for the \"Query Entities\" operation (clause 5.7.2). (body property)"#
-    )]
-    pub contained_by: Option<Vec<String>>,
     // DEBUG_P_NAME: csf
     #[schemars(
         description = r#"Context source filter that shall be matched by Context Source Registrations describing Context Sources to be used for retrieving Entities. (body property)"#
     )]
     pub csf: Option<String>,
-    // DEBUG_P_NAME: dataset_id
-    #[schemars(
-        description = r#"Specifies the datasetIds of the Attribute instances to be selected for each matched Attribute as per clause 4.5.5. Valid URIs, \"@none\" for including the default Attribute instances. (body property)"#
-    )]
-    pub dataset_id: Option<Vec<String>>,
     // DEBUG_P_NAME: entities
     #[schemars(
         description = r#"Entity ids, id pattern and Entity types that shall be matched by Entities in order to be retrieved. (body property)"#
     )]
     pub entities: Option<Vec<serde_json::Value>>,
-    // DEBUG_P_NAME: entity_map
-    #[schemars(
-        description = r#"If true, the location of the EntityMap used in the operation is returned in the response. Only applicable for the \"Query Entities\" operation (clause 5.7.2). (body property)"#
-    )]
-    pub entity_map: Option<bool>,
     // DEBUG_P_NAME: geo_q
     #[schemars(
         description = r#"5.2.13 This datatype represents a geoquery used for Subscriptions. (body property)"#
@@ -75,9 +60,6 @@ In contrast, GET and DELETE operations always take their input @context from the
     #[schemars(
         description = r#"6.3.18 Limiting Distributed Operations. If local=true then no Context Source Registrations shall be
 considered as matching to avoid cascading distributed operations (see clause 4.3.6.4).
-
-The parameter described in this clause limits the execution of an operation to a local Context Source 
-or Context Broker (clause 5.5.13).
  (query param)"#
     )]
     pub local: Option<bool>,
@@ -87,16 +69,6 @@ or Context Broker (clause 5.5.13).
  (query param)"#
     )]
     pub ngsild_tenant: Option<String>,
-    // DEBUG_P_NAME: omit
-    #[schemars(
-        description = r#"When defined, the specified Entity members are removed from each Entity within the payload. Entity member (\"id\", \"type\", \"scope\" or a projected Attribute name) as a valid attribute projection language string as per clause 4.21). (body property)"#
-    )]
-    pub omit: Option<Vec<String>>,
-    // DEBUG_P_NAME: pick
-    #[schemars(
-        description = r#"When defined, every Entity within payload body is reduced down to only contain the specified Entity members. Entity member (\"id\", \"type\", \"scope\" or a projected Attribute name) as a valid attribute projection language string as per clause 4.21). (body property)"#
-    )]
-    pub pick: Option<Vec<String>>,
     // DEBUG_P_NAME: q
     #[schemars(
         description = r#"Query that shall be matched by Entities in order to be retrieved. (body property)"#
@@ -113,17 +85,6 @@ or Context Broker (clause 5.5.13).
         description = r#"5.2.21 This datatype represents a temporal query. (body property)"#
     )]
     pub temporal_q: Option<serde_json::Value>,
-    // DEBUG_P_NAME: via
-    #[schemars(description = r#"6.3.18 Limiting Distributed Operations
-
-If present, the listing of previously encountered Context Sources supplied is used when determining 
-matching registrations. HTTP Via Header (IETF RFC 7230).
-
-Any Context Broker implementation passing a distributed operation request onward to another Context Source 
-shall send an additional field value on the Via header field using its own unique Context Source "hostAlias" 
-(see clause 5.2.40) as the pseudonym.
- (query param)"#)]
-    pub via: Option<String>,
 }
 
 // Implement Endpoint for generic handler
@@ -143,9 +104,6 @@ impl Endpoint for TemporalQueryBatchParams {
         if let Some(val) = &self.ngsild_tenant {
             params.insert("NGSILD-Tenant".to_string(), val.to_string());
         }
-        if let Some(val) = &self.via {
-            params.insert("Via".to_string(), val.to_string());
-        }
         params
     }
 }
@@ -162,32 +120,17 @@ impl TemporalQueryBatchParams {
         if let Some(val) = &self.attrs {
             body_map.insert("attrs".to_string(), serde_json::to_value(val)?);
         }
-        if let Some(val) = &self.contained_by {
-            body_map.insert("containedBy".to_string(), serde_json::to_value(val)?);
-        }
         if let Some(val) = &self.csf {
             body_map.insert("csf".to_string(), serde_json::to_value(val)?);
         }
-        if let Some(val) = &self.dataset_id {
-            body_map.insert("datasetId".to_string(), serde_json::to_value(val)?);
-        }
         if let Some(val) = &self.entities {
             body_map.insert("entities".to_string(), serde_json::to_value(val)?);
-        }
-        if let Some(val) = &self.entity_map {
-            body_map.insert("entityMap".to_string(), serde_json::to_value(val)?);
         }
         if let Some(val) = &self.geo_q {
             body_map.insert("geoQ".to_string(), serde_json::to_value(val)?);
         }
         if let Some(val) = &self.lang {
             body_map.insert("lang".to_string(), serde_json::to_value(val)?);
-        }
-        if let Some(val) = &self.omit {
-            body_map.insert("omit".to_string(), serde_json::to_value(val)?);
-        }
-        if let Some(val) = &self.pick {
-            body_map.insert("pick".to_string(), serde_json::to_value(val)?);
         }
         if let Some(val) = &self.q {
             body_map.insert("q".to_string(), serde_json::to_value(val)?);
@@ -225,7 +168,7 @@ impl IntoContents for TemporalQueryBatchResponse {
 /// `/temporal/entityOperations/query` endpoint handler
 /// Temporal Representation of Entity Query based on POST
 /// 5.7.4 Query Temporal Evolution of Entities. This operation allows querying the temporal evolution of Entities present in an NGSI-LD system. It is similar to the operation defined by clause 5.7.2 (Query Entities) with the addition of a temporal query.
-#[doc = r#" - `local` (bool, optional): 6.3.18 Limiting Distributed Operations. If local=true then no Context Source Registrations shall be considered as matching to avoid cascading distributed operations (see clause 4.3.6.4). The parameter described in this clause limits the execution of an operation to a local Context Source or Context Broker (clause 5.5.13). - `Link` (String, optional): 6.3.5 JSON-LD @context resolution In summary, from a developer's perspective, for POST, PATCH and PUT operations, if MIME type is \"application/ld+json\", then the associated @context shall be provided only as part of the request payload body. Likewise, if MIME type is \"application/json\", then the associated @context shall be provided only by using the JSON-LD Link header. No mixes are allowed, i.e. mixing options shall result in HTTP response errors. Implementations should provide descriptive error messages when these situations arise. In contrast, GET and DELETE operations always take their input @context from the JSON-LD Link Header. - `NGSILD-Tenant` (String, optional): 6.3.14 Tenant specification. The tenant to which the NGSI-LD HTTP operation is targeted. - `Via` (String, optional): 6.3.18 Limiting Distributed Operations If present, the listing of previously encountered Context Sources supplied is used when determining matching registrations. HTTP Via Header (IETF RFC 7230). Any Context Broker implementation passing a distributed operation request onward to another Context Source shall send an additional field value on the Via header field using its own unique Context Source \"hostAlias\" (see clause 5.2.40) as the pseudonym."#]
+#[doc = r#" - `local` (bool, optional): 6.3.18 Limiting Distributed Operations. If local=true then no Context Source Registrations shall be considered as matching to avoid cascading distributed operations (see clause 4.3.6.4). - `Link` (String, optional): 6.3.5 JSON-LD @context resolution In summary, from a developer's perspective, for POST, PATCH and PUT operations, if MIME type is \"application/ld+json\", then the associated @context shall be provided only as part of the request payload body. Likewise, if MIME type is \"application/json\", then the associated @context shall be provided only by using the JSON-LD Link header. No mixes are allowed, i.e. mixing options shall result in HTTP response errors. Implementations should provide descriptive error messages when these situations arise. In contrast, GET and DELETE operations always take their input @context from the JSON-LD Link Header. - `NGSILD-Tenant` (String, optional): 6.3.14 Tenant specification. The tenant to which the NGSI-LD HTTP operation is targeted."#]
 #[doc = r#"Verb: GET
 Path: /temporal/entityOperations/query
 Parameters: TemporalQueryBatchParams
@@ -306,23 +249,17 @@ mod tests {
     fn test_parameters_struct_serialization() {
         let params = TemporalQueryBatchParams {
             attrs: None,
-            contained_by: None,
             csf: None,
-            dataset_id: None,
             entities: None,
-            entity_map: None,
             geo_q: None,
             lang: None,
             link: None,
             local: None,
             ngsild_tenant: None,
-            omit: None,
-            pick: None,
             q: None,
             r#type: None,
             scope_q: None,
             temporal_q: None,
-            via: None,
         };
         let _ = serde_json::to_string(&params).expect("Serializing test params should not fail");
     }

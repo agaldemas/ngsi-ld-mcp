@@ -23,9 +23,6 @@ pub struct QueryCsrParams {
         description = r#"List of Attributes to be matched by the Entity and included in the response. If the Entity does not
 have any of the Attributes in attrs, then a 404 Not Found shall be retrieved. If attrs is not
 specified, no matching is performed and all Attributes related to the Entity shall be retrieved.
-
-A synonym for a combination of the pick and q parameters. DEPRECATED.
-Each String is an Attribute (Property or Relationship) name.
  (query param)"#
     )]
     pub attrs: Option<Vec<String>>,
@@ -120,12 +117,25 @@ Implementations should provide descriptive error messages when these situations 
 In contrast, GET and DELETE operations always take their input @context from the JSON-LD Link Header.
  (query param)"#)]
     pub link: Option<String>,
+    // DEBUG_P_NAME: local
+    #[schemars(
+        description = r#"6.3.18 Limiting Distributed Operations. If local=true then no Context Source Registrations shall be
+considered as matching to avoid cascading distributed operations (see clause 4.3.6.4).
+ (query param)"#
+    )]
+    pub local: Option<bool>,
     // DEBUG_P_NAME: ngsild_tenant
     #[schemars(
         description = r#"6.3.14 Tenant specification. The tenant to which the NGSI-LD HTTP operation is targeted.
  (query param)"#
     )]
     pub ngsild_tenant: Option<String>,
+    // DEBUG_P_NAME: offset
+    #[schemars(
+        description = r#"it defines the offset to start used with "limit" for managing pagination
+ (query param)"#
+    )]
+    pub offset: Option<i32>,
     // DEBUG_P_NAME: options
     #[schemars(description = r#"Query parameter"#)]
     pub options: Option<Vec<String>>,
@@ -134,11 +144,8 @@ In contrast, GET and DELETE operations always take their input @context from the
  (query param)"#)]
     pub q: Option<String>,
     // DEBUG_P_NAME: r#type
-    #[schemars(
-        description = r#"Selection of Entity Types as per clause 4.17. "*" is also allowed as a value and local is 
-implicitly set to true and shall not be explicitly set to false.
- (query param)"#
-    )]
+    #[schemars(description = r#"Selection of Entity Types as per clause 4.17.
+ (query param)"#)]
     pub r#type: Option<String>,
     // DEBUG_P_NAME: scope_q
     #[schemars(description = r#"Scope query (see clause 4.19).
@@ -220,8 +227,14 @@ impl Endpoint for QueryCsrParams {
         if let Some(val) = &self.link {
             params.insert("Link".to_string(), val.to_string());
         }
+        if let Some(val) = &self.local {
+            params.insert("local".to_string(), val.to_string());
+        }
         if let Some(val) = &self.ngsild_tenant {
             params.insert("NGSILD-Tenant".to_string(), val.to_string());
+        }
+        if let Some(val) = &self.offset {
+            params.insert("offset".to_string(), val.to_string());
         }
         if let Some(val) = &self.options {
             // Handle array parameters by joining values with commas
@@ -276,7 +289,7 @@ impl IntoContents for QueryCsrResponse {
 /// `/csourceRegistrations` endpoint handler
 /// Discover Csource registrations
 /// 5.10.2 Query Context Source Registrations. This operation allows discovering context source registrations from an NGSI-LD system. The behaviour of the discovery of context source registrations differs significantly from the querying of entities as described in clause 5.7.2. The approach is that the client submits a query for entities as described in clause 5.7.2, but instead of receiving the Entity information, it receives a list of Context Source Registrations describing Context Sources that possibly have some of the requested Entity information. This means that the requested Entities and Attributes are matched against the 'information' property as described in clause 5.12. If no temporal query is present, only Context Source Registrations for Context Sources providing latest information, i.e. without specified time intervals, are considered. If a temporal query is present only Context Source Registrations with matching time intervals, i.e. observationInterval or managementInterval, are considered.
-#[doc = r#" - `id` (Vec<String>, optional): List of entity ids to be retrieved. - `type` (String, optional): Selection of Entity Types as per clause 4.17. \"*\" is also allowed as a value and local is implicitly set to true and shall not be explicitly set to false. - `idPattern` (String, optional): Regular expression that shall be matched by entity ids. - `attrs` (Vec<String>, optional): List of Attributes to be matched by the Entity and included in the response. If the Entity does not have any of the Attributes in attrs, then a 404 Not Found shall be retrieved. If attrs is not specified, no matching is performed and all Attributes related to the Entity shall be retrieved. A synonym for a combination of the pick and q parameters. DEPRECATED. Each String is an Attribute (Property or Relationship) name. - `q` (String, optional): Query as per clause 4.9. - `csf` (String, optional): Context Source filter as per clause 4.9. - `geometry` (String, optional): Geometry as per clause 4.10. It is part of geoquery. It shall be one if geometry or georel are present. - `georel` (String, optional): Geo relationship as per clause 4.10. It is part of geoquery. It shall be one if geometry or georel are present. - `coordinates` (String, optional): Coordinates serialized as a string as per clause 4.10. It is part of geoquery. It shall be one if geometry or georel are present. - `geoproperty` (String, optional): The name of the Property that contains the geospatial data that will be used to resolve the geoquery. By default, will be location (see clause 4.7). It shall be ignored unless a geoquery is present. - `timeproperty` (String, optional): Allowed values: \"observedAt\", \"createdAt\", \"modifiedAt\" and \"deletedAt\". If not specified, the default is \"observedAt\". (See clause 4.8) - `timerel` (String, optional): Allowed values: \"before\", \"after\", \"between\" - `timeAt` (String, optional): It shall be a DateTime. Cardinality shall be 1 if timerel is present. String representing the timeAt parameter as defined by clause 4.11. - `endTimeAt` (String, optional): It shall be a DateTime. Cardinality shall be 1 if timerel is equal to \"between\". String representing the endTimeAt parameter as defined by clause 4.11. - `geometryProperty` (String, optional): 4.5.16.1 Top-level \"geometry\" field selection algorithm. A parameter of the request (named \"geometryProperty\") may be used to indicate the name of the GeoProperty to be selected. If this parameter is not present, then the default name of \"location\" shall be used. In the case of GeoJSON Entity representation, this parameter indicates which GeoProperty to use for the toplevel geometry field. - `lang` (String, optional): It is used to reduce languageMaps to a string or string array property in a single preferred language. - `scopeQ` (String, optional): Scope query (see clause 4.19). - `options` (Vec<String>, optional): No description - `limit` (i32, optional): 6.3.10 Pagination behaviour. It defines the limit to the number of NGSI-LD Elements that shall be retrieved at a maximum as mandated by clause 5.5.9. The value 0 is only allowed in combination with the count URI parameter. - `count` (bool, optional): 6.3.13 Counting number of results. If true, then a special HTTP header (NGSILD-Results-Count) is set in the response. Regardless of how many entities are actually returned (maybe due to the \"limit\" URI parameter), the total number of matching results (e.g. number of Entities) is returned. - `Link` (String, optional): 6.3.5 JSON-LD @context resolution In summary, from a developer's perspective, for POST, PATCH and PUT operations, if MIME type is \"application/ld+json\", then the associated @context shall be provided only as part of the request payload body. Likewise, if MIME type is \"application/json\", then the associated @context shall be provided only by using the JSON-LD Link header. No mixes are allowed, i.e. mixing options shall result in HTTP response errors. Implementations should provide descriptive error messages when these situations arise. In contrast, GET and DELETE operations always take their input @context from the JSON-LD Link Header. - `NGSILD-Tenant` (String, optional): 6.3.14 Tenant specification. The tenant to which the NGSI-LD HTTP operation is targeted."#]
+#[doc = r#" - `id` (Vec<String>, optional): List of entity ids to be retrieved. - `type` (String, optional): Selection of Entity Types as per clause 4.17. - `idPattern` (String, optional): Regular expression that shall be matched by entity ids. - `attrs` (Vec<String>, optional): List of Attributes to be matched by the Entity and included in the response. If the Entity does not have any of the Attributes in attrs, then a 404 Not Found shall be retrieved. If attrs is not specified, no matching is performed and all Attributes related to the Entity shall be retrieved. - `q` (String, optional): Query as per clause 4.9. - `csf` (String, optional): Context Source filter as per clause 4.9. - `geometry` (String, optional): Geometry as per clause 4.10. It is part of geoquery. It shall be one if geometry or georel are present. - `georel` (String, optional): Geo relationship as per clause 4.10. It is part of geoquery. It shall be one if geometry or georel are present. - `coordinates` (String, optional): Coordinates serialized as a string as per clause 4.10. It is part of geoquery. It shall be one if geometry or georel are present. - `geoproperty` (String, optional): The name of the Property that contains the geospatial data that will be used to resolve the geoquery. By default, will be location (see clause 4.7). It shall be ignored unless a geoquery is present. - `timeproperty` (String, optional): Allowed values: \"observedAt\", \"createdAt\", \"modifiedAt\" and \"deletedAt\". If not specified, the default is \"observedAt\". (See clause 4.8) - `timerel` (String, optional): Allowed values: \"before\", \"after\", \"between\" - `timeAt` (String, optional): It shall be a DateTime. Cardinality shall be 1 if timerel is present. String representing the timeAt parameter as defined by clause 4.11. - `endTimeAt` (String, optional): It shall be a DateTime. Cardinality shall be 1 if timerel is equal to \"between\". String representing the endTimeAt parameter as defined by clause 4.11. - `geometryProperty` (String, optional): 4.5.16.1 Top-level \"geometry\" field selection algorithm. A parameter of the request (named \"geometryProperty\") may be used to indicate the name of the GeoProperty to be selected. If this parameter is not present, then the default name of \"location\" shall be used. In the case of GeoJSON Entity representation, this parameter indicates which GeoProperty to use for the toplevel geometry field. - `lang` (String, optional): It is used to reduce languageMaps to a string or string array property in a single preferred language. - `scopeQ` (String, optional): Scope query (see clause 4.19). - `options` (Vec<String>, optional): No description - `limit` (i32, optional): 6.3.10 Pagination behaviour. It defines the limit to the number of NGSI-LD Elements that shall be retrieved at a maximum as mandated by clause 5.5.9. The value 0 is only allowed in combination with the count URI parameter. - `offset` (i32, optional): it defines the offset to start used with \"limit\" for managing pagination - `count` (bool, optional): 6.3.13 Counting number of results. If true, then a special HTTP header (NGSILD-Results-Count) is set in the response. Regardless of how many entities are actually returned (maybe due to the \"limit\" URI parameter), the total number of matching results (e.g. number of Entities) is returned. - `local` (bool, optional): 6.3.18 Limiting Distributed Operations. If local=true then no Context Source Registrations shall be considered as matching to avoid cascading distributed operations (see clause 4.3.6.4). - `Link` (String, optional): 6.3.5 JSON-LD @context resolution In summary, from a developer's perspective, for POST, PATCH and PUT operations, if MIME type is \"application/ld+json\", then the associated @context shall be provided only as part of the request payload body. Likewise, if MIME type is \"application/json\", then the associated @context shall be provided only by using the JSON-LD Link header. No mixes are allowed, i.e. mixing options shall result in HTTP response errors. Implementations should provide descriptive error messages when these situations arise. In contrast, GET and DELETE operations always take their input @context from the JSON-LD Link Header. - `NGSILD-Tenant` (String, optional): 6.3.14 Tenant specification. The tenant to which the NGSI-LD HTTP operation is targeted."#]
 #[doc = r#"Verb: GET
 Path: /csourceRegistrations
 Parameters: QueryCsrParams
@@ -362,7 +375,9 @@ mod tests {
             lang: None,
             limit: None,
             link: None,
+            local: None,
             ngsild_tenant: None,
+            offset: None,
             options: None,
             q: None,
             r#type: None,
