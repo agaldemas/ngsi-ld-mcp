@@ -1,0 +1,15 @@
+{
+  "description": "5.6.13 Delete Attributes from Temporal Representation of an Entity. This operation allows deleting an Attribute (Property or Relationship) of the Temporal Representation of an Entity. The Attribute itself and all its children shall be deleted.",
+  "operationId": "delete_attrs_temporal",
+  "path": "/temporal/entities/{entityId}/attrs/{attrId}",
+  "requestBody": {
+    "schema": {}
+  },
+  "response": {
+    "schema": {}
+  },
+  "summary": "Attribute from Temporal Representation of Entity deletion",
+  "tags": [
+    "Temporal Context Information Provision"
+  ]
+}

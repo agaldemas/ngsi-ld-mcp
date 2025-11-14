@@ -1,4 +1,4 @@
-//! Auto-generated handler for `/retrieve_subscription_by_id` endpoint.
+//! Auto-generated handler for `/subscriptions/{subscriptionId}` endpoint.
 
 // Internal imports (std, crate)
 use crate::common::*;
@@ -18,6 +18,7 @@ use utoipa::ToSchema;
 /// Spec:
 #[derive(Clone, Debug, Default, Deserialize, Serialize, JsonSchema, ToSchema)]
 pub struct RetrieveSubscriptionByIdParams {
+    // DEBUG_P_NAME: subscription_id
     #[schemars(description = r#"Subscription Id (query param)"#)]
     pub subscription_id: Option<String>,
 }
@@ -46,6 +47,8 @@ impl RetrieveSubscriptionByIdParams {
 
 // Removed RetrieveSubscriptionByIdRequestBody struct as it's no longer needed.
 // The request body is now constructed directly as a JSON object using original names.
+
+// Simplified response handling - no schema validation needed for MCP proxy
 #[derive(Clone, Debug, Serialize, Deserialize, JsonSchema, ToSchema)]
 pub struct RetrieveSubscriptionByIdResponse(pub serde_json::Value);
 

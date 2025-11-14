@@ -1,0 +1,15 @@
+{
+  "description": "5.6.18 Replace Entity. This operation allows the modification of an existing NGSI-LD Entity by replacing all of the Attributes (Properties or Relationships).",
+  "operationId": "replace_entity",
+  "path": "/entities/{entityId}",
+  "requestBody": {
+    "schema": {}
+  },
+  "response": {
+    "schema": {}
+  },
+  "summary": "Entity replacement by id",
+  "tags": [
+    "Context Information Provision"
+  ]
+}

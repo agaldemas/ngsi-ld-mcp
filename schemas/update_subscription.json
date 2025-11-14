@@ -1,5 +1,5 @@
 {
-  "description": "Updates a specific Subscription within an NGSI-LD system",
+  "description": "5.8.2 Update Subscription. This operation allows updating an existing subscription.",
   "operationId": "update_subscription",
   "path": "/subscriptions/{subscriptionId}",
   "requestBody": {
@@ -8,8 +8,8 @@
   "response": {
     "schema": {}
   },
+  "summary": "Subscription update by id",
   "tags": [
-    "Context Subscription",
-    "Subscriptions"
+    "Context Information Subscription"
   ]
 }

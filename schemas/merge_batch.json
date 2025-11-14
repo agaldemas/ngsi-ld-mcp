@@ -1,0 +1,15 @@
+{
+  "description": "5.6.20 Batch Entity Merge. This operation allows modification of a batch of NGSI-LD Entities according to the JSON Merge Patch processing rules defined in IETF RFC 7396 by adding new attributes (Properties or Relationships) or modifying or deleting existing attributes associated with an existing Entity.",
+  "operationId": "merge_batch",
+  "path": "/entityOperations/merge",
+  "requestBody": {
+    "schema": {}
+  },
+  "response": {
+    "schema": {}
+  },
+  "summary": "Batch Entity Merge",
+  "tags": [
+    "Context Information Provision"
+  ]
+}

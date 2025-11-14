@@ -1,0 +1,15 @@
+{
+  "description": "5.13.4 Serve @context. With this operation a client can obtain the full content of a specific @context (only for @contexts of kind \\\"Hosted\\\" or \\\"ImplicitlyCreated\\\"), which is currently stored in the Broker's internal storage, or its metadata (for all kinds of stored @contexts).",
+  "operationId": "retrieve_context",
+  "path": "/jsonldContexts/{contextId}",
+  "requestBody": {
+    "schema": {}
+  },
+  "response": {
+    "schema": {}
+  },
+  "summary": "Serve one specific user @context",
+  "tags": [
+    "JSON-LD Context API"
+  ]
+}

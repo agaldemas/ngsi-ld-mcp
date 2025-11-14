@@ -1,4 +1,4 @@
-//! Auto-generated handler for `/retrieve_attr_type_info` endpoint.
+//! Auto-generated handler for `/attributes/{attrId}` endpoint.
 
 // Internal imports (std, crate)
 use crate::common::*;
@@ -17,7 +17,56 @@ use utoipa::ToSchema;
 /// Combines query parameters and request body properties into a single MCP interface.
 /// Spec:
 #[derive(Clone, Debug, Default, Deserialize, Serialize, JsonSchema, ToSchema)]
-pub struct RetrieveAttrTypeInfoParams {}
+pub struct RetrieveAttrTypeInfoParams {
+    // DEBUG_P_NAME: attr_id
+    #[schemars(
+        description = r#"Name of the attribute for which detailed information is to be retrieved.
+The Fully Qualified Name (FQN) as well as the short name can be used,
+given that the latter is part of the JSON-LD @context provided.
+ (query param)"#
+    )]
+    pub attr_id: String,
+    // DEBUG_P_NAME: link
+    #[schemars(description = r#"6.3.5 JSON-LD @context resolution
+
+In summary, from a developer's perspective, for POST, PATCH and PUT operations,
+if MIME type is "application/ld+json", then the associated @context shall be provided
+only as part of the request payload body. Likewise, if MIME type is "application/json",
+then the associated @context shall be provided only by using the JSON-LD Link header.
+No mixes are allowed, i.e. mixing options shall result in HTTP response errors.
+Implementations should provide descriptive error messages when these situations arise.
+
+In contrast, GET and DELETE operations always take their input @context from the JSON-LD Link Header.
+ (query param)"#)]
+    pub link: Option<String>,
+    // DEBUG_P_NAME: local
+    #[schemars(
+        description = r#"6.3.18 Limiting Distributed Operations. If local=true then no Context Source Registrations shall be
+considered as matching to avoid cascading distributed operations (see clause 4.3.6.4).
+
+The parameter described in this clause limits the execution of an operation to a local Context Source 
+or Context Broker (clause 5.5.13).
+ (query param)"#
+    )]
+    pub local: Option<bool>,
+    // DEBUG_P_NAME: ngsild_tenant
+    #[schemars(
+        description = r#"6.3.14 Tenant specification. The tenant to which the NGSI-LD HTTP operation is targeted.
+ (query param)"#
+    )]
+    pub ngsild_tenant: Option<String>,
+    // DEBUG_P_NAME: via
+    #[schemars(description = r#"6.3.18 Limiting Distributed Operations
+
+If present, the listing of previously encountered Context Sources supplied is used when determining 
+matching registrations. HTTP Via Header (IETF RFC 7230).
+
+Any Context Broker implementation passing a distributed operation request onward to another Context Source 
+shall send an additional field value on the Via header field using its own unique Context Source "hostAlias" 
+(see clause 5.2.40) as the pseudonym.
+ (query param)"#)]
+    pub via: Option<String>,
+}
 
 // Implement Endpoint for generic handler
 impl Endpoint for RetrieveAttrTypeInfoParams {
@@ -26,37 +75,39 @@ impl Endpoint for RetrieveAttrTypeInfoParams {
     }
 
     fn get_params(&self) -> HashMap<String, String> {
-        HashMap::new()
+        let mut params = HashMap::new();
+        // Parameter is required, so it's not an Option
+        let val = &self.attr_id;
+        params.insert("attrId".to_string(), val.to_string());
+        if let Some(val) = &self.link {
+            params.insert("Link".to_string(), val.to_string());
+        }
+        if let Some(val) = &self.local {
+            params.insert("local".to_string(), val.to_string());
+        }
+        if let Some(val) = &self.ngsild_tenant {
+            params.insert("NGSILD-Tenant".to_string(), val.to_string());
+        }
+        if let Some(val) = &self.via {
+            params.insert("Via".to_string(), val.to_string());
+        }
+        params
     }
 }
 
-impl RetrieveAttrTypeInfoParams {}
+impl RetrieveAttrTypeInfoParams {
+    /// Extract query parameters for REST API calls
+    pub fn to_query_params(&self) -> HashMap<String, String> {
+        self.get_params()
+    }
+}
 
 // Removed RetrieveAttrTypeInfoRequestBody struct as it's no longer needed.
 // The request body is now constructed directly as a JSON object using original names.
+
+// Simplified response handling - no schema validation needed for MCP proxy
 #[derive(Clone, Debug, Serialize, Deserialize, JsonSchema, ToSchema)]
-pub struct RetrieveAttrTypeInfoResponse {
-    #[schemars(
-        description = r#" - (Schema for 'attributeCount' truncated due to max depth limit of 1)"#
-    )]
-    pub attribute_count: Option<serde_json::Value>,
-    #[schemars(
-        description = r#" - (Schema for 'attributeName' truncated due to max depth limit of 1)"#
-    )]
-    pub attribute_name: Option<serde_json::Value>,
-    #[schemars(
-        description = r#" - (Schema for 'attributeTypes' truncated due to max depth limit of 1)"#
-    )]
-    pub attribute_types: Option<serde_json::Value>,
-    #[schemars(description = r#" - (Schema for 'id' truncated due to max depth limit of 1)"#)]
-    pub id: Option<serde_json::Value>,
-    #[schemars(description = r#" - (Schema for 'type' truncated due to max depth limit of 1)"#)]
-    pub r#type: Option<serde_json::Value>,
-    #[schemars(
-        description = r#" - (Schema for 'typeNames' truncated due to max depth limit of 1)"#
-    )]
-    pub type_names: Option<serde_json::Value>,
-}
+pub struct RetrieveAttrTypeInfoResponse(pub serde_json::Value);
 
 impl IntoContents for RetrieveAttrTypeInfoResponse {
     fn into_contents(self) -> Vec<Content> {
@@ -72,6 +123,7 @@ impl IntoContents for RetrieveAttrTypeInfoResponse {
 /// `/attributes/{attrId}` endpoint handler
 /// Details about available attribute
 /// 5.7.10 Retrieve Available Attribute Information. This operation allows retrieving detailed attribute information about a specified NGSI-LD attribute that belongs to entity instances existing within the NGSI-LD system. The detailed representation includes the attribute name (as short name if available in the provided @context) and the type names for which entity instances exist that have the respective attribute, a count of available attribute instances and a list of types the attribute can have (e.g. Property, Relationship or GeoProperty).
+#[doc = r#" - `attrId` (String, optional): Name of the attribute for which detailed information is to be retrieved. The Fully Qualified Name (FQN) as well as the short name can be used, given that the latter is part of the JSON-LD @context provided. - `local` (bool, optional): 6.3.18 Limiting Distributed Operations. If local=true then no Context Source Registrations shall be considered as matching to avoid cascading distributed operations (see clause 4.3.6.4). The parameter described in this clause limits the execution of an operation to a local Context Source or Context Broker (clause 5.5.13). - `Link` (String, optional): 6.3.5 JSON-LD @context resolution In summary, from a developer's perspective, for POST, PATCH and PUT operations, if MIME type is \"application/ld+json\", then the associated @context shall be provided only as part of the request payload body. Likewise, if MIME type is \"application/json\", then the associated @context shall be provided only by using the JSON-LD Link header. No mixes are allowed, i.e. mixing options shall result in HTTP response errors. Implementations should provide descriptive error messages when these situations arise. In contrast, GET and DELETE operations always take their input @context from the JSON-LD Link Header. - `NGSILD-Tenant` (String, optional): 6.3.14 Tenant specification. The tenant to which the NGSI-LD HTTP operation is targeted. - `Via` (String, optional): 6.3.18 Limiting Distributed Operations If present, the listing of previously encountered Context Sources supplied is used when determining matching registrations. HTTP Via Header (IETF RFC 7230). Any Context Broker implementation passing a distributed operation request onward to another Context Source shall send an additional field value on the Via header field using its own unique Context Source \"hostAlias\" (see clause 5.2.40) as the pseudonym."#]
 #[doc = r#"Verb: GET
 Path: /attributes/{attrId}
 Parameters: RetrieveAttrTypeInfoParams
@@ -147,7 +199,13 @@ mod tests {
     use serde_json;
     #[test]
     fn test_parameters_struct_serialization() {
-        let params = RetrieveAttrTypeInfoParams {};
+        let params = RetrieveAttrTypeInfoParams {
+            attr_id: "test_value".to_string(),
+            link: None,
+            local: None,
+            ngsild_tenant: None,
+            via: None,
+        };
         let _ = serde_json::to_string(&params).expect("Serializing test params should not fail");
     }
 }

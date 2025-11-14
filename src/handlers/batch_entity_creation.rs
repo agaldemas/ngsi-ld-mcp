@@ -1,4 +1,4 @@
-//! Auto-generated handler for `/batch_entity_creation` endpoint.
+//! Auto-generated handler for `/entityOperations/create` endpoint.
 
 // Internal imports (std, crate)
 use crate::common::*;
@@ -37,6 +37,8 @@ impl BatchEntityCreationParams {}
 
 // Removed BatchEntityCreationRequestBody struct as it's no longer needed.
 // The request body is now constructed directly as a JSON object using original names.
+
+// Simplified response handling - no schema validation needed for MCP proxy
 #[derive(Clone, Debug, Serialize, Deserialize, JsonSchema, ToSchema)]
 pub struct BatchEntityCreationResponse(pub serde_json::Value);
 

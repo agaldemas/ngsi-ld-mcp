@@ -1,0 +1,15 @@
+{
+  "description": "5.6.15 Delete Attribute Instance from Temporal Representation of an Entity. This operation allows deleting one Attribute instance (Property or Relationship), identified by its instanceId, of a Temporal Representation of an Entity. The Attribute itself and all its child elements shall be deleted. This operation enables the removal of individual Attribute instances that could have been previously added to the Temporal Representation of an Entity.",
+  "operationId": "delete_attr_instance_temporal",
+  "path": "/temporal/entities/{entityId}/attrs/{attrId}/{instanceId}",
+  "requestBody": {
+    "schema": {}
+  },
+  "response": {
+    "schema": {}
+  },
+  "summary": "Attribute Instance deletion by instance id",
+  "tags": [
+    "Temporal Context Information Provision"
+  ]
+}

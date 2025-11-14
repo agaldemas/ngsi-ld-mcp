@@ -1,0 +1,15 @@
+{
+  "description": "5.7.2 Query Entity (batch entity queries only). This operation allows querying an NGSI-LD system.",
+  "operationId": "query_batch",
+  "path": "/entityOperations/query",
+  "requestBody": {
+    "schema": {}
+  },
+  "response": {
+    "schema": {}
+  },
+  "summary": "Query entities based on POST",
+  "tags": [
+    "Context Information Consumption"
+  ]
+}

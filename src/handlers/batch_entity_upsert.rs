@@ -1,4 +1,4 @@
-//! Auto-generated handler for `/batch_entity_upsert` endpoint.
+//! Auto-generated handler for `/entityOperations/upsert` endpoint.
 
 // Internal imports (std, crate)
 use crate::common::*;
@@ -18,6 +18,7 @@ use utoipa::ToSchema;
 /// Spec:
 #[derive(Clone, Debug, Default, Deserialize, Serialize, JsonSchema, ToSchema)]
 pub struct BatchEntityUpsertParams {
+    // DEBUG_P_NAME: options
     #[schemars(description = r#"Query parameter"#)]
     pub options: Option<String>,
     /// The request body data (no validation - context broker will handle it)
@@ -48,6 +49,8 @@ impl BatchEntityUpsertParams {
 
 // Removed BatchEntityUpsertRequestBody struct as it's no longer needed.
 // The request body is now constructed directly as a JSON object using original names.
+
+// Simplified response handling - no schema validation needed for MCP proxy
 #[derive(Clone, Debug, Serialize, Deserialize, JsonSchema, ToSchema)]
 pub struct BatchEntityUpsertResponse(pub serde_json::Value);
 

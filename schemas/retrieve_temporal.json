@@ -1,0 +1,15 @@
+{
+  "description": "5.7.3 Retrieve Temporal Evolution of an Entity. This operation allows retrieving the temporal evolution of an NGSI-LD Entity.",
+  "operationId": "retrieve_temporal",
+  "path": "/temporal/entities/{entityId}",
+  "requestBody": {
+    "schema": {}
+  },
+  "response": {
+    "schema": {}
+  },
+  "summary": "Temporal Representation of Entity retrieval by id",
+  "tags": [
+    "Temporal Context Information Consumption"
+  ]
+}

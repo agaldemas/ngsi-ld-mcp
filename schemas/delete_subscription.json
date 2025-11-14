@@ -1,0 +1,15 @@
+{
+  "description": "5.8.5 Delete Subscription. This operation allows deleting an existing subscription.",
+  "operationId": "delete_subscription",
+  "path": "/subscriptions/{subscriptionId}",
+  "requestBody": {
+    "schema": {}
+  },
+  "response": {
+    "schema": {}
+  },
+  "summary": "Subscription deletion by id",
+  "tags": [
+    "Context Information Subscription"
+  ]
+}

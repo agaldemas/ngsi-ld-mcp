@@ -1,4 +1,4 @@
-//! Auto-generated handler for `/query_csources` endpoint.
+//! Auto-generated handler for `/csourceRegistrations/` endpoint.
 
 // Internal imports (std, crate)
 use crate::common::*;
@@ -18,36 +18,46 @@ use utoipa::ToSchema;
 /// Spec:
 #[derive(Clone, Debug, Default, Deserialize, Serialize, JsonSchema, ToSchema)]
 pub struct QueryCsourcesParams {
-    #[schemars(description = r#"Comma separated list of URIs to be retrieved (query param)"#)]
-    pub id: Option<String>,
-    #[schemars(
-        description = r#"Regular expression that must be matched by Entity ids (query param)"#
-    )]
-    pub id_pattern: Option<String>,
-    #[schemars(
-        description = r#"Comma separated list of Entity type names to be retrieved (query param)"#
-    )]
-    pub r#type: Option<String>,
+    // DEBUG_P_NAME: attrs
     #[schemars(
         description = r#"Comma separated list of attribute names (properties or relationships) to be retrieved (query param)"#
     )]
     pub attrs: Option<String>,
-    #[schemars(description = r#"A query expression, composed of a list of statements
-separated by `;`, i.e., q=statement1;statement2;statement3.
-See [Simple Query Language specification](#simple_query_language). (query param)"#)]
-    pub q: Option<String>,
-    #[schemars(description = r#"Geo-relationship (query param)"#)]
-    pub georel: Option<serde_json::Value>,
+    // DEBUG_P_NAME: coordinates
+    #[schemars(description = r#"Coordinates serialized as a string (query param)"#)]
+    pub coordinates: Option<String>,
+    // DEBUG_P_NAME: geometry
     #[schemars(description = r#"Geometry (query param)"#)]
     pub geometry: Option<String>,
-    #[schemars(description = r#"Coordinates serialized as a string (query param)"#)]
-    pub coordinates: Option<serde_json::Value>,
+    // DEBUG_P_NAME: geoproperty
     #[schemars(
         description = r#"The name of the property that contains the geo-spatial data that will be used to resolve the geoquery (query param)"#
     )]
     pub geoproperty: Option<String>,
+    // DEBUG_P_NAME: georel
+    #[schemars(description = r#"Geo-relationship (query param)"#)]
+    pub georel: Option<String>,
+    // DEBUG_P_NAME: id
+    #[schemars(description = r#"Comma separated list of URIs to be retrieved (query param)"#)]
+    pub id: Option<String>,
+    // DEBUG_P_NAME: id_pattern
+    #[schemars(
+        description = r#"Regular expression that must be matched by Entity ids (query param)"#
+    )]
+    pub id_pattern: Option<String>,
+    // DEBUG_P_NAME: limit
     #[schemars(description = r#"Pagination limit (query param)"#)]
     pub limit: Option<i32>,
+    // DEBUG_P_NAME: q
+    #[schemars(description = r#"A query expression, composed of a list of statements
+separated by `;`, i.e., q=statement1;statement2;statement3.
+See [Simple Query Language specification](#simple_query_language). (query param)"#)]
+    pub q: Option<String>,
+    // DEBUG_P_NAME: r#type
+    #[schemars(
+        description = r#"Comma separated list of Entity type names to be retrieved (query param)"#
+    )]
+    pub r#type: Option<String>,
 }
 
 // Implement Endpoint for generic handler
@@ -58,35 +68,35 @@ impl Endpoint for QueryCsourcesParams {
 
     fn get_params(&self) -> HashMap<String, String> {
         let mut params = HashMap::new();
+        if let Some(val) = &self.attrs {
+            params.insert("attrs".to_string(), val.to_string());
+        }
+        if let Some(val) = &self.coordinates {
+            params.insert("coordinates".to_string(), val.to_string());
+        }
+        if let Some(val) = &self.geometry {
+            params.insert("geometry".to_string(), val.to_string());
+        }
+        if let Some(val) = &self.geoproperty {
+            params.insert("geoproperty".to_string(), val.to_string());
+        }
+        if let Some(val) = &self.georel {
+            params.insert("georel".to_string(), val.to_string());
+        }
         if let Some(val) = &self.id {
             params.insert("id".to_string(), val.to_string());
         }
         if let Some(val) = &self.id_pattern {
             params.insert("idPattern".to_string(), val.to_string());
         }
-        if let Some(val) = &self.r#type {
-            params.insert("type".to_string(), val.to_string());
-        }
-        if let Some(val) = &self.attrs {
-            params.insert("attrs".to_string(), val.to_string());
+        if let Some(val) = &self.limit {
+            params.insert("limit".to_string(), val.to_string());
         }
         if let Some(val) = &self.q {
             params.insert("q".to_string(), val.to_string());
         }
-        if let Some(val) = &self.georel {
-            params.insert("georel".to_string(), val.to_string());
-        }
-        if let Some(val) = &self.geometry {
-            params.insert("geometry".to_string(), val.to_string());
-        }
-        if let Some(val) = &self.coordinates {
-            params.insert("coordinates".to_string(), val.to_string());
-        }
-        if let Some(val) = &self.geoproperty {
-            params.insert("geoproperty".to_string(), val.to_string());
-        }
-        if let Some(val) = &self.limit {
-            params.insert("limit".to_string(), val.to_string());
+        if let Some(val) = &self.r#type {
+            params.insert("type".to_string(), val.to_string());
         }
         params
     }
@@ -101,6 +111,8 @@ impl QueryCsourcesParams {
 
 // Removed QueryCsourcesRequestBody struct as it's no longer needed.
 // The request body is now constructed directly as a JSON object using original names.
+
+// Simplified response handling - no schema validation needed for MCP proxy
 #[derive(Clone, Debug, Serialize, Deserialize, JsonSchema, ToSchema)]
 pub struct QueryCsourcesResponse(pub serde_json::Value);
 
@@ -115,7 +127,7 @@ impl IntoContents for QueryCsourcesResponse {
 /// `/csourceRegistrations/` endpoint handler
 ///
 /// Retrieve a set of context sources which matches a specific query from an NGSI-LD system
-#[doc = r#" - `id` (String, optional): Comma separated list of URIs to be retrieved - `idPattern` (String, optional): Regular expression that must be matched by Entity ids - `type` (String, optional): Comma separated list of Entity type names to be retrieved - `attrs` (String, optional): Comma separated list of attribute names (properties or relationships) to be retrieved - `q` (String, optional): A query expression, composed of a list of statements separated by `;`, i.e., q=statement1;statement2;statement3. See &#91;Simple Query Language specification&#93;(#simple_query_language). - `georel` (serde_json::Value, optional): Geo-relationship - `geometry` (String, optional): Geometry - `coordinates` (serde_json::Value, optional): Coordinates serialized as a string - `geoproperty` (String, optional): The name of the property that contains the geo-spatial data that will be used to resolve the geoquery - `limit` (i32, optional): Pagination limit"#]
+#[doc = r#" - `id` (String, optional): Comma separated list of URIs to be retrieved - `idPattern` (String, optional): Regular expression that must be matched by Entity ids - `type` (String, optional): Comma separated list of Entity type names to be retrieved - `attrs` (String, optional): Comma separated list of attribute names (properties or relationships) to be retrieved - `q` (String, optional): A query expression, composed of a list of statements separated by `;`, i.e., q=statement1;statement2;statement3. See &#91;Simple Query Language specification&#93;(#simple_query_language). - `georel` (String, optional): Geo-relationship - `geometry` (String, optional): Geometry - `coordinates` (String, optional): Coordinates serialized as a string - `geoproperty` (String, optional): The name of the property that contains the geo-spatial data that will be used to resolve the geoquery - `limit` (i32, optional): Pagination limit"#]
 #[doc = r#"Verb: GET
 Path: /csourceRegistrations/
 Parameters: QueryCsourcesParams
@@ -188,16 +200,16 @@ mod tests {
     #[test]
     fn test_parameters_struct_serialization() {
         let params = QueryCsourcesParams {
+            attrs: None,
+            coordinates: None,
+            geometry: None,
+            geoproperty: None,
+            georel: None,
             id: None,
             id_pattern: None,
-            r#type: None,
-            attrs: None,
-            q: None,
-            georel: None,
-            geometry: None,
-            coordinates: None,
-            geoproperty: None,
             limit: None,
+            q: None,
+            r#type: None,
         };
         let _ = serde_json::to_string(&params).expect("Serializing test params should not fail");
     }

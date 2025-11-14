@@ -1,0 +1,15 @@
+{
+  "description": "5.11.3 Update Context Source Registration Subscription. This operation allows updating an existing Context Source Registration Subscription.",
+  "operationId": "update_csrsubscription",
+  "path": "/csourceSubscriptions/{subscriptionId}",
+  "requestBody": {
+    "schema": {}
+  },
+  "response": {
+    "schema": {}
+  },
+  "summary": "Csource registration subscription update by id",
+  "tags": [
+    "Context Source Registration Subscription"
+  ]
+}

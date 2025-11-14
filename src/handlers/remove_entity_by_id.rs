@@ -1,4 +1,4 @@
-//! Auto-generated handler for `/remove_entity_by_id` endpoint.
+//! Auto-generated handler for `/entities/{entityId}` endpoint.
 
 // Internal imports (std, crate)
 use crate::common::*;
@@ -18,8 +18,10 @@ use utoipa::ToSchema;
 /// Spec:
 #[derive(Clone, Debug, Default, Deserialize, Serialize, JsonSchema, ToSchema)]
 pub struct RemoveEntityByIdParams {
+    // DEBUG_P_NAME: entity_id
     #[schemars(description = r#"Entity Id (query param)"#)]
     pub entity_id: Option<String>,
+    // DEBUG_P_NAME: r#type
     #[schemars(description = r#"Entity Type (query param)"#)]
     pub r#type: Option<String>,
 }
@@ -51,6 +53,8 @@ impl RemoveEntityByIdParams {
 
 // Removed RemoveEntityByIdRequestBody struct as it's no longer needed.
 // The request body is now constructed directly as a JSON object using original names.
+
+// Simplified response handling - no schema validation needed for MCP proxy
 #[derive(Clone, Debug, Serialize, Deserialize, JsonSchema, ToSchema)]
 pub struct RemoveEntityByIdResponse(pub serde_json::Value);
 

@@ -1,0 +1,15 @@
+{
+  "description": "5.9.3 Update Context Source Registration. This operation allows updating a Context Source Registration in an NGSI-LD system.",
+  "operationId": "update_csr",
+  "path": "/csourceRegistrations/{registrationId}",
+  "requestBody": {
+    "schema": {}
+  },
+  "response": {
+    "schema": {}
+  },
+  "summary": "Csource registration update by id",
+  "tags": [
+    "Context Source Registration"
+  ]
+}

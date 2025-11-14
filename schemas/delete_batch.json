@@ -1,0 +1,15 @@
+{
+  "description": "5.6.10 Batch Entity Delete. This operation allows deleting a batch of NGSI-LD Entities.",
+  "operationId": "delete_batch",
+  "path": "/entityOperations/delete",
+  "requestBody": {
+    "schema": {}
+  },
+  "response": {
+    "schema": {}
+  },
+  "summary": "Batch Entity Delete",
+  "tags": [
+    "Context Information Provision"
+  ]
+}

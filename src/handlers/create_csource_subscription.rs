@@ -1,4 +1,4 @@
-//! Auto-generated handler for `/create_csource_subscription` endpoint.
+//! Auto-generated handler for `/csourceSubscriptions/` endpoint.
 
 // Internal imports (std, crate)
 use crate::common::*;
@@ -37,6 +37,8 @@ impl CreateCsourceSubscriptionParams {}
 
 // Removed CreateCsourceSubscriptionRequestBody struct as it's no longer needed.
 // The request body is now constructed directly as a JSON object using original names.
+
+// Simplified response handling - no schema validation needed for MCP proxy
 #[derive(Clone, Debug, Serialize, Deserialize, JsonSchema, ToSchema)]
 pub struct CreateCsourceSubscriptionResponse(pub serde_json::Value);
 

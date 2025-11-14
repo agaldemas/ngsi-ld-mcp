@@ -1,4 +1,4 @@
-//! Auto-generated handler for `/remove_entity_temporal_attr` endpoint.
+//! Auto-generated handler for `/temporal/entities/{entityId}/attrs/{attrId}` endpoint.
 
 // Internal imports (std, crate)
 use crate::common::*;
@@ -18,10 +18,12 @@ use utoipa::ToSchema;
 /// Spec:
 #[derive(Clone, Debug, Default, Deserialize, Serialize, JsonSchema, ToSchema)]
 pub struct RemoveEntityTemporalAttrParams {
-    #[schemars(description = r#"Entity Id (query param)"#)]
-    pub entity_id: Option<String>,
+    // DEBUG_P_NAME: attr_id
     #[schemars(description = r#"Attribute Id (query param)"#)]
     pub attr_id: Option<String>,
+    // DEBUG_P_NAME: entity_id
+    #[schemars(description = r#"Entity Id (query param)"#)]
+    pub entity_id: Option<String>,
 }
 
 // Implement Endpoint for generic handler
@@ -32,11 +34,11 @@ impl Endpoint for RemoveEntityTemporalAttrParams {
 
     fn get_params(&self) -> HashMap<String, String> {
         let mut params = HashMap::new();
-        if let Some(val) = &self.entity_id {
-            params.insert("entityId".to_string(), val.to_string());
-        }
         if let Some(val) = &self.attr_id {
             params.insert("attrId".to_string(), val.to_string());
+        }
+        if let Some(val) = &self.entity_id {
+            params.insert("entityId".to_string(), val.to_string());
         }
         params
     }
@@ -51,6 +53,8 @@ impl RemoveEntityTemporalAttrParams {
 
 // Removed RemoveEntityTemporalAttrRequestBody struct as it's no longer needed.
 // The request body is now constructed directly as a JSON object using original names.
+
+// Simplified response handling - no schema validation needed for MCP proxy
 #[derive(Clone, Debug, Serialize, Deserialize, JsonSchema, ToSchema)]
 pub struct RemoveEntityTemporalAttrResponse(pub serde_json::Value);
 
@@ -145,8 +149,8 @@ mod tests {
     #[test]
     fn test_parameters_struct_serialization() {
         let params = RemoveEntityTemporalAttrParams {
-            entity_id: None,
             attr_id: None,
+            entity_id: None,
         };
         let _ = serde_json::to_string(&params).expect("Serializing test params should not fail");
     }

@@ -1,4 +1,4 @@
-//! Auto-generated handler for `/update_entity_attrs` endpoint.
+//! Auto-generated handler for `/entities/{entityId}/attrs/` endpoint.
 
 // Internal imports (std, crate)
 use crate::common::*;
@@ -18,6 +18,7 @@ use utoipa::ToSchema;
 /// Spec:
 #[derive(Clone, Debug, Default, Deserialize, Serialize, JsonSchema, ToSchema)]
 pub struct UpdateEntityAttrsParams {
+    // DEBUG_P_NAME: entity_id
     #[schemars(description = r#"Entity Id (query param)"#)]
     pub entity_id: Option<String>,
 }
@@ -46,6 +47,8 @@ impl UpdateEntityAttrsParams {
 
 // Removed UpdateEntityAttrsRequestBody struct as it's no longer needed.
 // The request body is now constructed directly as a JSON object using original names.
+
+// Simplified response handling - no schema validation needed for MCP proxy
 #[derive(Clone, Debug, Serialize, Deserialize, JsonSchema, ToSchema)]
 pub struct UpdateEntityAttrsResponse(pub serde_json::Value);
 

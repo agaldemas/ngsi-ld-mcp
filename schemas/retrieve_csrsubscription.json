@@ -1,0 +1,15 @@
+{
+  "description": "5.11.4 Retrieve Context Source Registration Subscription. This operation allows retrieving an existing Context Source Registration Subscription.",
+  "operationId": "retrieve_csrsubscription",
+  "path": "/csourceSubscriptions/{subscriptionId}",
+  "requestBody": {
+    "schema": {}
+  },
+  "response": {
+    "schema": {}
+  },
+  "summary": "Csource registration subscription update by id",
+  "tags": [
+    "Context Source Registration Subscription"
+  ]
+}

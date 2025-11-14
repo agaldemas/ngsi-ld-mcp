@@ -1,0 +1,15 @@
+{
+  "description": "5.6.11 Create or Update Temporal Representation of an Entity. This operation allows creating or updating (by adding new Attribute instances) a Temporal Representation of an Entity.",
+  "operationId": "upsert_temporal",
+  "path": "/temporal/entities",
+  "requestBody": {
+    "schema": {}
+  },
+  "response": {
+    "schema": {}
+  },
+  "summary": "Temporal Representation of Entity creation",
+  "tags": [
+    "Temporal Context Information Provision"
+  ]
+}

@@ -1,4 +1,4 @@
-//! Auto-generated handler for `/remove_entity_temporal_attr_instance` endpoint.
+//! Auto-generated handler for `/temporal/entities/{entityId}/attrs/{attrId}/{instanceId}` endpoint.
 
 // Internal imports (std, crate)
 use crate::common::*;
@@ -18,10 +18,13 @@ use utoipa::ToSchema;
 /// Spec:
 #[derive(Clone, Debug, Default, Deserialize, Serialize, JsonSchema, ToSchema)]
 pub struct RemoveEntityTemporalAttrInstanceParams {
-    #[schemars(description = r#"Entity Id (query param)"#)]
-    pub entity_id: Option<String>,
+    // DEBUG_P_NAME: attr_id
     #[schemars(description = r#"Attribute Id (query param)"#)]
     pub attr_id: Option<String>,
+    // DEBUG_P_NAME: entity_id
+    #[schemars(description = r#"Entity Id (query param)"#)]
+    pub entity_id: Option<String>,
+    // DEBUG_P_NAME: instance_id
     #[schemars(description = r#"Instance Id (query param)"#)]
     pub instance_id: Option<String>,
 }
@@ -34,11 +37,11 @@ impl Endpoint for RemoveEntityTemporalAttrInstanceParams {
 
     fn get_params(&self) -> HashMap<String, String> {
         let mut params = HashMap::new();
-        if let Some(val) = &self.entity_id {
-            params.insert("entityId".to_string(), val.to_string());
-        }
         if let Some(val) = &self.attr_id {
             params.insert("attrId".to_string(), val.to_string());
+        }
+        if let Some(val) = &self.entity_id {
+            params.insert("entityId".to_string(), val.to_string());
         }
         if let Some(val) = &self.instance_id {
             params.insert("instanceId".to_string(), val.to_string());
@@ -56,6 +59,8 @@ impl RemoveEntityTemporalAttrInstanceParams {
 
 // Removed RemoveEntityTemporalAttrInstanceRequestBody struct as it's no longer needed.
 // The request body is now constructed directly as a JSON object using original names.
+
+// Simplified response handling - no schema validation needed for MCP proxy
 #[derive(Clone, Debug, Serialize, Deserialize, JsonSchema, ToSchema)]
 pub struct RemoveEntityTemporalAttrInstanceResponse(pub serde_json::Value);
 
@@ -150,8 +155,8 @@ mod tests {
     #[test]
     fn test_parameters_struct_serialization() {
         let params = RemoveEntityTemporalAttrInstanceParams {
-            entity_id: None,
             attr_id: None,
+            entity_id: None,
             instance_id: None,
         };
         let _ = serde_json::to_string(&params).expect("Serializing test params should not fail");

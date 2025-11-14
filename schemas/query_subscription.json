@@ -1,0 +1,15 @@
+{
+  "description": "5.8.4 Query Subscriptions. This operation allows querying existing Subscriptions.",
+  "operationId": "query_subscription",
+  "path": "/subscriptions",
+  "requestBody": {
+    "schema": {}
+  },
+  "response": {
+    "schema": {}
+  },
+  "summary": "Retrieve list of Subscriptions",
+  "tags": [
+    "Context Information Subscription"
+  ]
+}

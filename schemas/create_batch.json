@@ -1,0 +1,15 @@
+{
+  "description": "5.6.7 Batch Entity Creation. This operation allows creating a batch of NGSI-LD Entities.",
+  "operationId": "create_batch",
+  "path": "/entityOperations/create",
+  "requestBody": {
+    "schema": {}
+  },
+  "response": {
+    "schema": {}
+  },
+  "summary": "Batch Entity Creation",
+  "tags": [
+    "Context Information Provision"
+  ]
+}

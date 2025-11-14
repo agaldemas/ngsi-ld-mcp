@@ -1,0 +1,15 @@
+{
+  "description": "5.6.14 Partial Update Attribute instance in Temporal Representation of an Entity. This operation allows modifying a specific Attribute (Property or Relationship) instance, identified by its instanceId, of a Temporal Representation of an Entity. This operation enables the correction of wrong information that could have been previously added to the Temporal Representation of an Entity.",
+  "operationId": "update_attrs_temporal",
+  "path": "/temporal/entities/{entityId}/attrs/{attrId}/{instanceId}",
+  "requestBody": {
+    "schema": {}
+  },
+  "response": {
+    "schema": {}
+  },
+  "summary": "Attribute Instance update",
+  "tags": [
+    "Temporal Context Information Provision"
+  ]
+}

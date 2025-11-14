@@ -1,4 +1,4 @@
-//! Auto-generated handler for `/create_entity` endpoint.
+//! Auto-generated handler for `/entities` endpoint.
 
 // Internal imports (std, crate)
 use crate::common::*;
@@ -18,6 +18,46 @@ use utoipa::ToSchema;
 /// Spec:
 #[derive(Clone, Debug, Default, Deserialize, Serialize, JsonSchema, ToSchema)]
 pub struct CreateEntityParams {
+    // DEBUG_P_NAME: link
+    #[schemars(description = r#"6.3.5 JSON-LD @context resolution
+
+In summary, from a developer's perspective, for POST, PATCH and PUT operations,
+if MIME type is "application/ld+json", then the associated @context shall be provided
+only as part of the request payload body. Likewise, if MIME type is "application/json",
+then the associated @context shall be provided only by using the JSON-LD Link header.
+No mixes are allowed, i.e. mixing options shall result in HTTP response errors.
+Implementations should provide descriptive error messages when these situations arise.
+
+In contrast, GET and DELETE operations always take their input @context from the JSON-LD Link Header.
+ (query param)"#)]
+    pub link: Option<String>,
+    // DEBUG_P_NAME: local
+    #[schemars(
+        description = r#"6.3.18 Limiting Distributed Operations. If local=true then no Context Source Registrations shall be
+considered as matching to avoid cascading distributed operations (see clause 4.3.6.4).
+
+The parameter described in this clause limits the execution of an operation to a local Context Source 
+or Context Broker (clause 5.5.13).
+ (query param)"#
+    )]
+    pub local: Option<bool>,
+    // DEBUG_P_NAME: ngsild_tenant
+    #[schemars(
+        description = r#"6.3.14 Tenant specification. The tenant to which the NGSI-LD HTTP operation is targeted.
+ (query param)"#
+    )]
+    pub ngsild_tenant: Option<String>,
+    // DEBUG_P_NAME: via
+    #[schemars(description = r#"6.3.18 Limiting Distributed Operations
+
+If present, the listing of previously encountered Context Sources supplied is used when determining 
+matching registrations. HTTP Via Header (IETF RFC 7230).
+
+Any Context Broker implementation passing a distributed operation request onward to another Context Source 
+shall send an additional field value on the Via header field using its own unique Context Source "hostAlias" 
+(see clause 5.2.40) as the pseudonym.
+ (query param)"#)]
+    pub via: Option<String>,
     /// The request body data (no validation - context broker will handle it)
     pub data: Option<serde_json::Value>,
 }
@@ -25,18 +65,38 @@ pub struct CreateEntityParams {
 // Implement Endpoint for generic handler
 impl Endpoint for CreateEntityParams {
     fn path() -> &'static str {
-        "/entities/"
+        "/entities"
     }
 
     fn get_params(&self) -> HashMap<String, String> {
-        HashMap::new()
+        let mut params = HashMap::new();
+        if let Some(val) = &self.link {
+            params.insert("Link".to_string(), val.to_string());
+        }
+        if let Some(val) = &self.local {
+            params.insert("local".to_string(), val.to_string());
+        }
+        if let Some(val) = &self.ngsild_tenant {
+            params.insert("NGSILD-Tenant".to_string(), val.to_string());
+        }
+        if let Some(val) = &self.via {
+            params.insert("Via".to_string(), val.to_string());
+        }
+        params
     }
 }
 
-impl CreateEntityParams {}
+impl CreateEntityParams {
+    /// Extract query parameters for REST API calls
+    pub fn to_query_params(&self) -> HashMap<String, String> {
+        self.get_params()
+    }
+}
 
 // Removed CreateEntityRequestBody struct as it's no longer needed.
 // The request body is now constructed directly as a JSON object using original names.
+
+// Simplified response handling - no schema validation needed for MCP proxy
 #[derive(Clone, Debug, Serialize, Deserialize, JsonSchema, ToSchema)]
 pub struct CreateEntityResponse(pub serde_json::Value);
 
@@ -48,11 +108,12 @@ impl IntoContents for CreateEntityResponse {
     }
 }
 
-/// `/entities/` endpoint handler
-///
-/// Create a new Entity within an NGSI-LD system
+/// `/entities` endpoint handler
+/// Entity creation
+/// 5.6.1 Create Entity This operation allows creating a new NGSI-LD Entity.
+#[doc = r#" - `local` (bool, optional): 6.3.18 Limiting Distributed Operations. If local=true then no Context Source Registrations shall be considered as matching to avoid cascading distributed operations (see clause 4.3.6.4). The parameter described in this clause limits the execution of an operation to a local Context Source or Context Broker (clause 5.5.13). - `Link` (String, optional): 6.3.5 JSON-LD @context resolution In summary, from a developer's perspective, for POST, PATCH and PUT operations, if MIME type is \"application/ld+json\", then the associated @context shall be provided only as part of the request payload body. Likewise, if MIME type is \"application/json\", then the associated @context shall be provided only by using the JSON-LD Link header. No mixes are allowed, i.e. mixing options shall result in HTTP response errors. Implementations should provide descriptive error messages when these situations arise. In contrast, GET and DELETE operations always take their input @context from the JSON-LD Link Header. - `NGSILD-Tenant` (String, optional): 6.3.14 Tenant specification. The tenant to which the NGSI-LD HTTP operation is targeted. - `Via` (String, optional): 6.3.18 Limiting Distributed Operations If present, the listing of previously encountered Context Sources supplied is used when determining matching registrations. HTTP Via Header (IETF RFC 7230). Any Context Broker implementation passing a distributed operation request onward to another Context Source shall send an additional field value on the Via header field using its own unique Context Source \"hostAlias\" (see clause 5.2.40) as the pseudonym."#]
 #[doc = r#"Verb: GET
-Path: /entities/
+Path: /entities
 Parameters: CreateEntityParams
 Responses:
     200: Successful Operation
@@ -61,7 +122,7 @@ Responses:
     502: Bad Gateway
     503: Service Unavailable
     504: Gateway Timeout
-Tag: Context Information"#]
+Tag: Context Information Provision"#]
 pub async fn create_entity_handler(
     config: &Config,
     params: &CreateEntityParams,
@@ -72,7 +133,7 @@ pub async fn create_entity_handler(
         event = "incoming_mcp_request",
         endpoint = "create_entity",
         method = "POST",
-        path = "/entities/",
+        path = "/entities",
         params = ?params
     );
 
@@ -82,7 +143,7 @@ pub async fn create_entity_handler(
         event = "incoming_request",
         endpoint = "create_entity",
         method = "POST",
-        path = "/entities/",
+        path = "/entities",
         params = serde_json::to_string(params).unwrap_or_else(|e| {
             warn!("Failed to serialize request params: {e}");
             "{}".to_string()
@@ -122,7 +183,13 @@ mod tests {
     use serde_json;
     #[test]
     fn test_parameters_struct_serialization() {
-        let params = CreateEntityParams { data: None };
+        let params = CreateEntityParams {
+            link: None,
+            local: None,
+            ngsild_tenant: None,
+            via: None,
+            data: None,
+        };
         let _ = serde_json::to_string(&params).expect("Serializing test params should not fail");
     }
 }

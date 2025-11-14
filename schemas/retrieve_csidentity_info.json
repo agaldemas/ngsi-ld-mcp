@@ -1,0 +1,15 @@
+{
+  "description": "5.15.1 Retrieve Context Source Identity Information. With this operation, a client can obtain Context Source identity information which uniquely defines the Context Source itself. In the multi-tenancy use case (see clause 4.14), a client can obtain identify information about a specific Tenant within a Context Source.",
+  "operationId": "retrieve_csidentity_info",
+  "path": "/info/sourceIdentity",
+  "requestBody": {
+    "schema": {}
+  },
+  "response": {
+    "schema": {}
+  },
+  "summary": "Context Source Identity Retrieval",
+  "tags": [
+    "Context Source Identity Information Operations"
+  ]
+}

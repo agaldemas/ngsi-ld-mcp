@@ -1,0 +1,15 @@
+{
+  "description": "5.13.2 Add @context. With this operation, a client can ask the Broker to store the full content of a specific @context, by giving it to the Broker.",
+  "operationId": "create_context",
+  "path": "/jsonldContexts",
+  "requestBody": {
+    "schema": {}
+  },
+  "response": {
+    "schema": {}
+  },
+  "summary": "Add a user @context to the internal cache",
+  "tags": [
+    "JSON-LD Context API"
+  ]
+}

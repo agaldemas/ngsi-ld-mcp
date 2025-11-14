@@ -1,0 +1,15 @@
+{
+  "description": "5.7.1 Retrieve Entity. This operation allows retrieving an NGSI-LD Entity.",
+  "operationId": "retrieve_entity",
+  "path": "/entities/{entityId}",
+  "requestBody": {
+    "schema": {}
+  },
+  "response": {
+    "schema": {}
+  },
+  "summary": "Entity retrieval by id",
+  "tags": [
+    "Context Information Consumption"
+  ]
+}

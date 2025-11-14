@@ -1,0 +1,15 @@
+{
+  "description": "5.13.5 Delete and Reload @context With this operation, a client supplies a local identifier to the Broker, indicating a stored @context, that the Broker shall remove from its storage. For @contexts of kind \\\"Cached\\\" this can also be the original URL the Broker downloaded the @context from. If the entry in the local storage that corresponds to the identifier is itself an array of @contexts, this operation will not delete the children, i.e. the @contexts in the array, but just the entry.",
+  "operationId": "delete_context",
+  "path": "/jsonldContexts/{contextId}",
+  "requestBody": {
+    "schema": {}
+  },
+  "response": {
+    "schema": {}
+  },
+  "summary": "Delete one specific @context from internal cache, possibly re-inserting a freshly downloaded copy of it",
+  "tags": [
+    "JSON-LD Context API"
+  ]
+}

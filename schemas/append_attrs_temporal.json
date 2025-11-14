@@ -1,0 +1,15 @@
+{
+  "description": "5.6.12 Add Attributes to Temporal Representation of an Entity. This operation allows modifying a Temporal Representation of an Entity by adding new Attribute instances.",
+  "operationId": "append_attrs_temporal",
+  "path": "/temporal/entities/{entityId}/attrs",
+  "requestBody": {
+    "schema": {}
+  },
+  "response": {
+    "schema": {}
+  },
+  "summary": "Temporal Representation of Entity Attribute instance addition",
+  "tags": [
+    "Temporal Context Information Provision"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "description": "5.6.8 Batch Entity Upsert. This operation allows creating a batch of NGSI-LD Entities, updating each of them if they already existed. In some database jargon this kind of operation is known as \\\"upsert\\\".",
+  "operationId": "upsert_batch",
+  "path": "/entityOperations/upsert",
+  "requestBody": {
+    "schema": {}
+  },
+  "response": {
+    "schema": {}
+  },
+  "summary": "Batch Entity Creation or Update (Upsert)",
+  "tags": [
+    "Context Information Provision"
+  ]
+}

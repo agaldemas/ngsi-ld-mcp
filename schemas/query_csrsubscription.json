@@ -1,0 +1,15 @@
+{
+  "description": "5.11.5 Query Context Source Registration Subscriptions. This operation allows querying existing Context Source Registration Subscriptions.",
+  "operationId": "query_csrsubscription",
+  "path": "/csourceSubscriptions",
+  "requestBody": {
+    "schema": {}
+  },
+  "response": {
+    "schema": {}
+  },
+  "summary": "Retrieval of list of subscriptions to Csource registrations",
+  "tags": [
+    "Context Source Registration Subscription"
+  ]
+}

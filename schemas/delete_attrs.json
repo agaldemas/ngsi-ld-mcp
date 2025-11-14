@@ -1,0 +1,15 @@
+{
+  "description": "5.6.5 Delete Entity Attribute. This operation allows deleting an NGSI-LD Entity's Attribute (Property or Relationship). The Attribute itself and all its children shall be deleted.",
+  "operationId": "delete_attrs",
+  "path": "/entities/{entityId}/attrs/{attrId}",
+  "requestBody": {
+    "schema": {}
+  },
+  "response": {
+    "schema": {}
+  },
+  "summary": "Attribute delete",
+  "tags": [
+    "Context Information Provision"
+  ]
+}

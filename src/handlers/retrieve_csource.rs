@@ -1,4 +1,4 @@
-//! Auto-generated handler for `/retrieve_csource` endpoint.
+//! Auto-generated handler for `/csourceRegistrations/{registrationId}` endpoint.
 
 // Internal imports (std, crate)
 use crate::common::*;
@@ -18,6 +18,7 @@ use utoipa::ToSchema;
 /// Spec:
 #[derive(Clone, Debug, Default, Deserialize, Serialize, JsonSchema, ToSchema)]
 pub struct RetrieveCsourceParams {
+    // DEBUG_P_NAME: registration_id
     #[schemars(description = r#"Registration Id (query param)"#)]
     pub registration_id: Option<String>,
 }
@@ -46,6 +47,8 @@ impl RetrieveCsourceParams {
 
 // Removed RetrieveCsourceRequestBody struct as it's no longer needed.
 // The request body is now constructed directly as a JSON object using original names.
+
+// Simplified response handling - no schema validation needed for MCP proxy
 #[derive(Clone, Debug, Serialize, Deserialize, JsonSchema, ToSchema)]
 pub struct RetrieveCsourceResponse(pub serde_json::Value);
 

@@ -1,0 +1,15 @@
+{
+  "description": "5.14.3 Delete EntityMap. This operation allows deleting an NGSI-LD EntityMap.",
+  "operationId": "delete_entity_map",
+  "path": "/entityMap/{entityMapId}",
+  "requestBody": {
+    "schema": {}
+  },
+  "response": {
+    "schema": {}
+  },
+  "summary": "EntityMap Deletion by id",
+  "tags": [
+    "Entity Map Operations"
+  ]
+}

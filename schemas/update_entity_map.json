@@ -1,0 +1,15 @@
+{
+  "description": "5.14.2 Update EntityMap. This operation allows performing a partial update on an NGSI-LD EntityMap. A partial update only changes the elements provided in the EntityMap, leaving the rest as they are.",
+  "operationId": "update_entity_map",
+  "path": "/entityMap/{entityMapId}",
+  "requestBody": {
+    "schema": {}
+  },
+  "response": {
+    "schema": {}
+  },
+  "summary": "EntityMap Update by id",
+  "tags": [
+    "Entity Map Operations"
+  ]
+}

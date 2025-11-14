@@ -1,0 +1,15 @@
+{
+  "description": "5.11.2 Create Context Source Registration Subscription. This operation allows creating a new Context Source Registration Subscription.",
+  "operationId": "create_csrsubscription",
+  "path": "/csourceSubscriptions",
+  "requestBody": {
+    "schema": {}
+  },
+  "response": {
+    "schema": {}
+  },
+  "summary": "Create subscription to Csource registration",
+  "tags": [
+    "Context Source Registration Subscription"
+  ]
+}

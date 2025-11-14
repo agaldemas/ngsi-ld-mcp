@@ -1,0 +1,15 @@
+{
+  "description": "5.11.6 Delete Context Source Registration Subscription. This operation allows deleting an existing Context Source Registration Subscription.",
+  "operationId": "delete_csrsubscription",
+  "path": "/csourceSubscriptions/{subscriptionId}",
+  "requestBody": {
+    "schema": {}
+  },
+  "response": {
+    "schema": {}
+  },
+  "summary": "Csource registration subscription deletion by id",
+  "tags": [
+    "Context Source Registration Subscription"
+  ]
+}

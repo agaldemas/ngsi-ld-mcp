@@ -1,0 +1,15 @@
+{
+  "description": "5.14.1 Retrieve EntityMap. With this operation a client can obtain a cached EntityMap which is currently stored in the broker's internal storage, or memory.",
+  "operationId": "retrieve_entity_map",
+  "path": "/entityMap/{entityMapId}",
+  "requestBody": {
+    "schema": {}
+  },
+  "response": {
+    "schema": {}
+  },
+  "summary": "EntityMap Retrieval by id",
+  "tags": [
+    "Entity Map Operations"
+  ]
+}

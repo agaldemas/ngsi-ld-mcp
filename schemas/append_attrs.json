@@ -1,0 +1,15 @@
+{
+  "description": "5.6.3 Append Entity Attributes. This operation allows modifying an NGSI-LD Entity by adding new attributes (Properties or Relationships).",
+  "operationId": "append_attrs",
+  "path": "/entities/{entityId}/attrs",
+  "requestBody": {
+    "schema": {}
+  },
+  "response": {
+    "schema": {}
+  },
+  "summary": "Append Attributes to Entity",
+  "tags": [
+    "Context Information Provision"
+  ]
+}

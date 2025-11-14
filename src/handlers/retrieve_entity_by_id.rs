@@ -1,4 +1,4 @@
-//! Auto-generated handler for `/retrieve_entity_by_id` endpoint.
+//! Auto-generated handler for `/entities/{entityId}` endpoint.
 
 // Internal imports (std, crate)
 use crate::common::*;
@@ -18,16 +18,20 @@ use utoipa::ToSchema;
 /// Spec:
 #[derive(Clone, Debug, Default, Deserialize, Serialize, JsonSchema, ToSchema)]
 pub struct RetrieveEntityByIdParams {
-    #[schemars(description = r#"Entity Id (query param)"#)]
-    pub entity_id: Option<String>,
+    // DEBUG_P_NAME: attrs
     #[schemars(
         description = r#"Comma separated list of attribute names (properties or relationships) to be retrieved (query param)"#
     )]
     pub attrs: Option<String>,
-    #[schemars(description = r#"Entity Type (query param)"#)]
-    pub r#type: Option<String>,
+    // DEBUG_P_NAME: entity_id
+    #[schemars(description = r#"Entity Id (query param)"#)]
+    pub entity_id: Option<String>,
+    // DEBUG_P_NAME: options
     #[schemars(description = r#"Options dictionary (query param)"#)]
     pub options: Option<String>,
+    // DEBUG_P_NAME: r#type
+    #[schemars(description = r#"Entity Type (query param)"#)]
+    pub r#type: Option<String>,
 }
 
 // Implement Endpoint for generic handler
@@ -38,17 +42,17 @@ impl Endpoint for RetrieveEntityByIdParams {
 
     fn get_params(&self) -> HashMap<String, String> {
         let mut params = HashMap::new();
-        if let Some(val) = &self.entity_id {
-            params.insert("entityId".to_string(), val.to_string());
-        }
         if let Some(val) = &self.attrs {
             params.insert("attrs".to_string(), val.to_string());
         }
-        if let Some(val) = &self.r#type {
-            params.insert("type".to_string(), val.to_string());
+        if let Some(val) = &self.entity_id {
+            params.insert("entityId".to_string(), val.to_string());
         }
         if let Some(val) = &self.options {
             params.insert("options".to_string(), val.to_string());
+        }
+        if let Some(val) = &self.r#type {
+            params.insert("type".to_string(), val.to_string());
         }
         params
     }
@@ -63,6 +67,8 @@ impl RetrieveEntityByIdParams {
 
 // Removed RetrieveEntityByIdRequestBody struct as it's no longer needed.
 // The request body is now constructed directly as a JSON object using original names.
+
+// Simplified response handling - no schema validation needed for MCP proxy
 #[derive(Clone, Debug, Serialize, Deserialize, JsonSchema, ToSchema)]
 pub struct RetrieveEntityByIdResponse(pub serde_json::Value);
 
@@ -152,10 +158,10 @@ mod tests {
     #[test]
     fn test_parameters_struct_serialization() {
         let params = RetrieveEntityByIdParams {
-            entity_id: None,
             attrs: None,
-            r#type: None,
+            entity_id: None,
             options: None,
+            r#type: None,
         };
         let _ = serde_json::to_string(&params).expect("Serializing test params should not fail");
     }

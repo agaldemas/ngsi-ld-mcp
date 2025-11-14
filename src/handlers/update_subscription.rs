@@ -1,4 +1,4 @@
-//! Auto-generated handler for `/update_subscription` endpoint.
+//! Auto-generated handler for `/subscriptions/{subscriptionId}` endpoint.
 
 // Internal imports (std, crate)
 use crate::common::*;
@@ -18,8 +18,49 @@ use utoipa::ToSchema;
 /// Spec:
 #[derive(Clone, Debug, Default, Deserialize, Serialize, JsonSchema, ToSchema)]
 pub struct UpdateSubscriptionParams {
-    #[schemars(description = r#"Subscription Id (query param)"#)]
-    pub subscription_id: Option<String>,
+    // DEBUG_P_NAME: link
+    #[schemars(description = r#"6.3.5 JSON-LD @context resolution
+
+In summary, from a developer's perspective, for POST, PATCH and PUT operations,
+if MIME type is "application/ld+json", then the associated @context shall be provided
+only as part of the request payload body. Likewise, if MIME type is "application/json",
+then the associated @context shall be provided only by using the JSON-LD Link header.
+No mixes are allowed, i.e. mixing options shall result in HTTP response errors.
+Implementations should provide descriptive error messages when these situations arise.
+
+In contrast, GET and DELETE operations always take their input @context from the JSON-LD Link Header.
+ (query param)"#)]
+    pub link: Option<String>,
+    // DEBUG_P_NAME: local
+    #[schemars(
+        description = r#"6.3.18 Limiting Distributed Operations. If local=true then no Context Source Registrations shall be
+considered as matching to avoid cascading distributed operations (see clause 4.3.6.4).
+
+The parameter described in this clause limits the execution of an operation to a local Context Source 
+or Context Broker (clause 5.5.13).
+ (query param)"#
+    )]
+    pub local: Option<bool>,
+    // DEBUG_P_NAME: ngsild_tenant
+    #[schemars(
+        description = r#"6.3.14 Tenant specification. The tenant to which the NGSI-LD HTTP operation is targeted.
+ (query param)"#
+    )]
+    pub ngsild_tenant: Option<String>,
+    // DEBUG_P_NAME: subscription_id
+    #[schemars(description = r#"Id (URI) of the concerned subscription. (query param)"#)]
+    pub subscription_id: String,
+    // DEBUG_P_NAME: via
+    #[schemars(description = r#"6.3.18 Limiting Distributed Operations
+
+If present, the listing of previously encountered Context Sources supplied is used when determining 
+matching registrations. HTTP Via Header (IETF RFC 7230).
+
+Any Context Broker implementation passing a distributed operation request onward to another Context Source 
+shall send an additional field value on the Via header field using its own unique Context Source "hostAlias" 
+(see clause 5.2.40) as the pseudonym.
+ (query param)"#)]
+    pub via: Option<String>,
 }
 
 // Implement Endpoint for generic handler
@@ -30,8 +71,19 @@ impl Endpoint for UpdateSubscriptionParams {
 
     fn get_params(&self) -> HashMap<String, String> {
         let mut params = HashMap::new();
-        if let Some(val) = &self.subscription_id {
-            params.insert("subscriptionId".to_string(), val.to_string());
+        if let Some(val) = &self.link {
+            params.insert("Link".to_string(), val.to_string());
+        }
+        if let Some(val) = &self.local {
+            params.insert("local".to_string(), val.to_string());
+        }
+        if let Some(val) = &self.ngsild_tenant {
+            params.insert("NGSILD-Tenant".to_string(), val.to_string());
+        } // Parameter is required, so it's not an Option
+        let val = &self.subscription_id;
+        params.insert("subscriptionId".to_string(), val.to_string());
+        if let Some(val) = &self.via {
+            params.insert("Via".to_string(), val.to_string());
         }
         params
     }
@@ -46,6 +98,8 @@ impl UpdateSubscriptionParams {
 
 // Removed UpdateSubscriptionRequestBody struct as it's no longer needed.
 // The request body is now constructed directly as a JSON object using original names.
+
+// Simplified response handling - no schema validation needed for MCP proxy
 #[derive(Clone, Debug, Serialize, Deserialize, JsonSchema, ToSchema)]
 pub struct UpdateSubscriptionResponse(pub serde_json::Value);
 
@@ -60,9 +114,9 @@ impl IntoContents for UpdateSubscriptionResponse {
 }
 
 /// `/subscriptions/{subscriptionId}` endpoint handler
-///
-/// Updates a specific Subscription within an NGSI-LD system
-#[doc = r#" - `subscriptionId` (String, optional): Subscription Id"#]
+/// Subscription update by id
+/// 5.8.2 Update Subscription. This operation allows updating an existing subscription.
+#[doc = r#" - `subscriptionId` (String, optional): Id (URI) of the concerned subscription. - `local` (bool, optional): 6.3.18 Limiting Distributed Operations. If local=true then no Context Source Registrations shall be considered as matching to avoid cascading distributed operations (see clause 4.3.6.4). The parameter described in this clause limits the execution of an operation to a local Context Source or Context Broker (clause 5.5.13). - `Link` (String, optional): 6.3.5 JSON-LD @context resolution In summary, from a developer's perspective, for POST, PATCH and PUT operations, if MIME type is \"application/ld+json\", then the associated @context shall be provided only as part of the request payload body. Likewise, if MIME type is \"application/json\", then the associated @context shall be provided only by using the JSON-LD Link header. No mixes are allowed, i.e. mixing options shall result in HTTP response errors. Implementations should provide descriptive error messages when these situations arise. In contrast, GET and DELETE operations always take their input @context from the JSON-LD Link Header. - `NGSILD-Tenant` (String, optional): 6.3.14 Tenant specification. The tenant to which the NGSI-LD HTTP operation is targeted. - `Via` (String, optional): 6.3.18 Limiting Distributed Operations If present, the listing of previously encountered Context Sources supplied is used when determining matching registrations. HTTP Via Header (IETF RFC 7230). Any Context Broker implementation passing a distributed operation request onward to another Context Source shall send an additional field value on the Via header field using its own unique Context Source \"hostAlias\" (see clause 5.2.40) as the pseudonym."#]
 #[doc = r#"Verb: GET
 Path: /subscriptions/{subscriptionId}
 Parameters: UpdateSubscriptionParams
@@ -73,7 +127,7 @@ Responses:
     502: Bad Gateway
     503: Service Unavailable
     504: Gateway Timeout
-Tag: Context Subscription"#]
+Tag: Context Information Subscription"#]
 pub async fn update_subscription_handler(
     config: &Config,
     params: &UpdateSubscriptionParams,
@@ -139,7 +193,11 @@ mod tests {
     #[test]
     fn test_parameters_struct_serialization() {
         let params = UpdateSubscriptionParams {
-            subscription_id: None,
+            link: None,
+            local: None,
+            ngsild_tenant: None,
+            subscription_id: "test_value".to_string(),
+            via: None,
         };
         let _ = serde_json::to_string(&params).expect("Serializing test params should not fail");
     }

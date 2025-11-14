@@ -1,4 +1,4 @@
-//! Auto-generated handler for `/retrieve_csource_subscriptions` endpoint.
+//! Auto-generated handler for `/csourceSubscriptions/` endpoint.
 
 // Internal imports (std, crate)
 use crate::common::*;
@@ -18,6 +18,7 @@ use utoipa::ToSchema;
 /// Spec:
 #[derive(Clone, Debug, Default, Deserialize, Serialize, JsonSchema, ToSchema)]
 pub struct RetrieveCsourceSubscriptionsParams {
+    // DEBUG_P_NAME: limit
     #[schemars(description = r#"Pagination limit (query param)"#)]
     pub limit: Option<i32>,
 }
@@ -46,6 +47,8 @@ impl RetrieveCsourceSubscriptionsParams {
 
 // Removed RetrieveCsourceSubscriptionsRequestBody struct as it's no longer needed.
 // The request body is now constructed directly as a JSON object using original names.
+
+// Simplified response handling - no schema validation needed for MCP proxy
 #[derive(Clone, Debug, Serialize, Deserialize, JsonSchema, ToSchema)]
 pub struct RetrieveCsourceSubscriptionsResponse(pub serde_json::Value);
 

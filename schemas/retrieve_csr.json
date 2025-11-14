@@ -1,0 +1,15 @@
+{
+  "description": "5.10.1 Retrieve Context Source Registration. This operation allows retrieving a specific context source registration from an NGSI-LD system.",
+  "operationId": "retrieve_csr",
+  "path": "/csourceRegistrations/{registrationId}",
+  "requestBody": {
+    "schema": {}
+  },
+  "response": {
+    "schema": {}
+  },
+  "summary": "Csource registration retrieval by id",
+  "tags": [
+    "Context Source Discovery"
+  ]
+}

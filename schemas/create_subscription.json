@@ -1,15 +1,15 @@
 {
-  "description": "Creates a new Subscription within an NGSI-LD system",
+  "description": "5.8.1 Create subscription. This operation allows creating a new subscription.",
   "operationId": "create_subscription",
-  "path": "/subscriptions/",
+  "path": "/subscriptions",
   "requestBody": {
     "schema": {}
   },
   "response": {
     "schema": {}
   },
+  "summary": "Create Subscription",
   "tags": [
-    "Context Subscription",
-    "Subscriptions"
+    "Context Information Subscription"
   ]
 }

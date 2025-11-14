@@ -1,0 +1,15 @@
+{
+  "description": "5.9.4 Delete Context Source Registration. This operation allows deleting a Context Source Registration from an NGSI-LD system.",
+  "operationId": "delete_csr",
+  "path": "/csourceRegistrations/{registrationId}",
+  "requestBody": {
+    "schema": {}
+  },
+  "response": {
+    "schema": {}
+  },
+  "summary": "Csource registration deletion by id",
+  "tags": [
+    "Context Source Registration"
+  ]
+}

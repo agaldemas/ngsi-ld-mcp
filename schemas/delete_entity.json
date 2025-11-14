@@ -1,0 +1,15 @@
+{
+  "description": "5.6.6 Delete entity. This operation allows deleting an NGSI-LD Entity.",
+  "operationId": "delete_entity",
+  "path": "/entities/{entityId}",
+  "requestBody": {
+    "schema": {}
+  },
+  "response": {
+    "schema": {}
+  },
+  "summary": "Entity deletion by id",
+  "tags": [
+    "Context Information Provision"
+  ]
+}
